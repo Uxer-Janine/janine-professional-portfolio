@@ -69,3 +69,43 @@ When you purchase a personal domain (for example `janinemakorre.com`):
    - Go to **Repository Settings → Pages → Custom domain**, enter your domain, save (this creates a `CNAME` file at the repository root), and enable **Enforce HTTPS** once DNS propagates.
 3. **Update absolute metadata URLs:**
    - Update the two `<loc>` entries in `sitemap.xml` and optionally add an absolute `og:url` / `og:image` in `index.html` and `about.html` pointing to your new domain.
+
+
+## Page-turn interactions
+
+Reader navigation uses `js/page-turn.js`: it commits the destination immediately,
+then animates an inert copy of the outgoing leaf. Repeated input replaces that
+copy, so navigation never waits on an animation queue. Closing, reopening,
+resizing, and changing motion preferences remove pending decoration safely.
+Desktop leaves pivot around the binding; mobile uses the stacked spread as one
+leaf. Perspective, a slight skew, edge shading and shadows suggest paper curvature.
+
+Work/About keeps ordinary document links and browser history. Native cross-document
+View Transitions reuse the reader's `paperTurn` CSS keyframes, with opposite
+pivots for each direction. No animation libraries or extra network requests were
+added. Browsers without cross-document View Transitions use normal navigation.
+Reduced-motion users receive immediate content changes without page turns.
+The Book 4 slug remains `tech-human-rights` to preserve existing shared links;
+its visible title and metadata are **Tech for Advocacy**.
+
+### Validation
+
+Verified in Chrome on desktop and at 390 × 844 CSS pixels:
+
+- Next/Previous, repeated direction changes, Home/End and arrow keys.
+- Contents jumps, page counters, boundary controls and existing deep links.
+- Forward/backward touch swipes using browser touch-event emulation.
+- Work/About links and browser Back/Forward retain the correct URLs and content.
+- Reduced-motion emulation produces no animated reader leaves.
+- Closing restores cover focus; background content is inert while the dialog is open.
+- No horizontal document overflow; page content remains scrollable on mobile.
+- JavaScript syntax checks and `git diff --check` pass. A comparison against the
+  original library JSON confirms every content field is unchanged except Book 4's title.
+
+Physical-device testing and other browser engines were not performed. Paper
+curvature is a lightweight CSS approximation rather than a mesh simulation.
+
+![Work library with renamed fourth book](docs/screenshots/work.jpg)
+![About edition](docs/screenshots/about.jpg)
+![Desktop book reader](docs/screenshots/book-turn.jpg)
+![Mobile book reader](docs/screenshots/mobile-reader.jpg)
