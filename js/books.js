@@ -32,9 +32,9 @@ function createBookCoverButton(book) {
   return btn;
 }
 
-function renderVisual(visual) {
+function renderVisual(visual, extraClass = '') {
   if (!visual || !visual.src) return '';
-  const fitClass = visual.fit === 'cover' ? 'fit-cover' : visual.fit === 'logo' ? 'fit-logo' : '';
+  const fitClass = visual.fit === 'logo' ? 'fit-logo' : extraClass;
 
   if (visual.secondarySrc) {
     return `
@@ -58,8 +58,9 @@ function renderVisual(visual) {
   `;
 }
 
-function renderSpread(book, page, direction) {
+function renderSpread(book, page, direction, pageIndex) {
   const dirClass = direction === 'prev' ? 'turn-prev' : '';
+  const folio = String(pageIndex + 1).padStart(2, '0');
 
   if (page.type === 'opening') {
     return `
@@ -69,9 +70,36 @@ function renderSpread(book, page, direction) {
           <blockquote class="opening-quote">“${escapeHtml(page.quote)}”</blockquote>
         </div>
         <div class="page-right">
-          <h3 class="project-title">${escapeHtml(page.title)}</h3>
-          <p class="project-description">${escapeHtml(page.body)}</p>
-          <p class="private-note">Turn the page or open Contents to explore each initiative directly.</p>
+          <div class="editorial-main">
+            <p class="page-eyebrow">${escapeHtml(book.number)} — ${escapeHtml(book.title)}</p>
+            <h3 class="project-title">${escapeHtml(page.title)}</h3>
+            <div class="editorial-rule" aria-hidden="true"></div>
+            <p class="project-description">${escapeHtml(page.body)}</p>
+          </div>
+          <div class="editorial-footer">
+            <p class="private-note">Turn the page or open Contents to browse each initiative.</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (page.type === 'life') {
+    return `
+      <div class="spread ${dirClass}">
+        <div class="page-left">
+          ${renderVisual(page.visual, 'fit-art')}
+        </div>
+        <div class="page-right">
+          <div class="editorial-main">
+            <p class="page-eyebrow">Life Outside Work · ${folio}</p>
+            <h3 class="project-title">${escapeHtml(page.title)}</h3>
+            <div class="editorial-rule" aria-hidden="true"></div>
+            <p class="project-description">${escapeHtml(page.description)}</p>
+          </div>
+          <div class="editorial-footer">
+            <p class="private-note">Custom editorial illustration inspired by Janine’s personal archive.</p>
+          </div>
         </div>
       </div>
     `;
@@ -89,23 +117,26 @@ function renderSpread(book, page, direction) {
           </div>
         </div>
         <div class="page-right">
-          <p class="page-eyebrow">Digital Footprint</p>
-          <h3 class="project-title">${escapeHtml(page.title)}</h3>
-          <p class="platform-handle">${escapeHtml(page.handle)}</p>
-          <p class="project-description">${escapeHtml(page.description)}</p>
-          <div class="link-row">
-            <a class="link-btn link-btn-primary" href="${escapeHtml(page.url)}"${relAttrs}>
-              ${escapeHtml(page.cta)}${arrow}
-            </a>
+          <div class="editorial-main">
+            <p class="page-eyebrow">Digital Footprint · ${folio}</p>
+            <h3 class="project-title">${escapeHtml(page.title)}</h3>
+            <p class="platform-handle">${escapeHtml(page.handle)}</p>
+            <div class="editorial-rule" aria-hidden="true"></div>
+            <p class="project-description">${escapeHtml(page.description)}</p>
+          </div>
+          <div class="editorial-footer">
+            <div class="link-row">
+              <a class="link-btn link-btn-primary" href="${escapeHtml(page.url)}"${relAttrs}>
+                ${escapeHtml(page.cta)}${arrow}
+              </a>
+            </div>
           </div>
         </div>
       </div>
     `;
   }
 
-  const tagsHtml = (page.tags || [])
-    .map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`)
-    .join('');
+  const tagsLine = (page.tags || []).map(escapeHtml).join('  ·  ');
 
   const linksHtml = (page.links || [])
     .map((link, idx) => {
@@ -120,13 +151,20 @@ function renderSpread(book, page, direction) {
         ${renderVisual(page.visual)}
       </div>
       <div class="page-right">
-        <p class="page-eyebrow">${escapeHtml(book.number)} · ${escapeHtml(book.title)}</p>
-        <h3 class="project-title">${escapeHtml(page.title)}</h3>
-        <p class="project-description">${escapeHtml(page.description)}</p>
-        ${page.status ? `<p class="project-status">${escapeHtml(page.status)}</p>` : ''}
-        ${tagsHtml ? `<div class="tag-row" aria-label="Technologies and focus areas">${tagsHtml}</div>` : ''}
-        <div class="link-row">
-          ${linksHtml || (page.note ? `<p class="private-note">${escapeHtml(page.note)}</p>` : '')}
+        <div class="editorial-main">
+          <p class="page-eyebrow">${escapeHtml(book.number)} — ${escapeHtml(book.title)}</p>
+          <h3 class="project-title">${escapeHtml(page.title)}</h3>
+          <div class="editorial-rule" aria-hidden="true"></div>
+          <p class="project-description">${escapeHtml(page.description)}</p>
+        </div>
+        <div class="editorial-footer">
+          <div class="project-colophon">
+            ${page.status ? `<p class="colophon-status">${escapeHtml(page.status)}</p>` : ''}
+            ${tagsLine ? `<p class="colophon-tags">${tagsLine}</p>` : ''}
+          </div>
+          <div class="link-row">
+            ${linksHtml || (page.note ? `<p class="private-note">${escapeHtml(page.note)}</p>` : '')}
+          </div>
         </div>
       </div>
     </div>
@@ -198,7 +236,6 @@ class LibraryReader {
       }
     });
 
-    // Touch swipe navigation on mobile (with vertical-scroll guard)
     this.viewport.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
       this.touchStartX = e.touches[0].clientX;
@@ -334,7 +371,7 @@ class LibraryReader {
     const page = book.pages[this.pageIndex];
     const total = book.pages.length;
 
-    this.viewport.innerHTML = renderSpread(book, page, direction);
+    this.viewport.innerHTML = renderSpread(book, page, direction, this.pageIndex);
     this.viewport.scrollTop = 0;
 
     this.prevBtn.disabled = this.pageIndex === 0;
@@ -377,8 +414,8 @@ class LibraryReader {
 
 async function initLibrary() {
   const workShelf = document.getElementById('work-book-shelf');
-  const footprintSlot = document.getElementById('footprint-book-slot');
-  if (!workShelf && !footprintSlot) return;
+  const aboutShelf = document.getElementById('about-book-shelf');
+  if (!workShelf && !aboutShelf) return;
 
   try {
     const response = await fetch(DATA_URL);
@@ -391,16 +428,16 @@ async function initLibrary() {
       workShelf.innerHTML = '';
       data.workBooks.forEach((book) => {
         availableBooks.push(book);
-        const btn = createBookCoverButton(book);
-        workShelf.appendChild(btn);
+        workShelf.appendChild(createBookCoverButton(book));
       });
     }
 
-    if (footprintSlot && data.footprintBook) {
-      footprintSlot.innerHTML = '';
-      availableBooks.push(data.footprintBook);
-      const btn = createBookCoverButton(data.footprintBook);
-      footprintSlot.appendChild(btn);
+    if (aboutShelf) {
+      aboutShelf.innerHTML = '';
+      [data.lifeBook, data.footprintBook].filter(Boolean).forEach((book) => {
+        availableBooks.push(book);
+        aboutShelf.appendChild(createBookCoverButton(book));
+      });
     }
 
     const reader = new LibraryReader(availableBooks);
@@ -414,7 +451,7 @@ async function initLibrary() {
     reader.openFromHash();
   } catch (err) {
     console.error(err);
-    const target = workShelf || footprintSlot;
+    const target = workShelf || aboutShelf;
     if (target) {
       target.innerHTML = '<p class="shelf-cue">Unable to load books. Open this site via a local web server or GitHub Pages.</p>';
     }

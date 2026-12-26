@@ -17,3 +17,4 @@ Every visual asset in `media/` is authentic and traceable to Janine Makorre's ve
 - `media/work/sauti-salama-digital-threats.png` & `sauti-salama-internet-freedom.png`: Authentic Matplotlib charts copied unmodified from `https://github.com/Uxer-Janine/sauti-salama` (`images/`).
 - `media/work/childslife-logo.png`: Organization mark preserved from legacy portfolio; no confidential organizational or minor records are displayed.
 - `media/icons/*.svg`: Unmodified MIT-licensed Bootstrap Icons v1.11.3 (`media/icons/LICENSE.txt`).
+- `media/life/*.jpg` (`family.jpg`, `golf.jpg`, `baking.jpg`, `dancing.jpg`, `new-experiences.jpg`, `community.jpg`): Custom AI-generated gouache editorial illustrations created explicitly at Janine's request for the **Life Outside Work** personal booklet, styled from her archived studio portrait (`media/images/solo.jpg`). Not used for professional work evidence.
