@@ -486,12 +486,28 @@
         "id": "family",
         "type": "life",
         "title": "Spending time with my family",
-        "description": "Long conversations, shared meals, and laughter with the people who keep me grounded.",
+        "description": "Long conversations, shared milestones, and laughter with the people who keep me grounded.",
         "visual": {
-          "src": "./media/life/family.jpg",
-          "alt": "Colorful gouache editorial illustration of Janine enjoying tea and warm conversation around a sunlit family table",
-          "caption": "Illustrated edition · Warm moments around the table."
-        }
+          "collage": [
+            {
+              "src": "./media/life/family-parents.jpg",
+              "alt": "Janine smiling with her parents",
+              "pos": "center 22%"
+            },
+            {
+              "src": "./media/life/family-siblings.jpg",
+              "alt": "Janine embracing her siblings",
+              "pos": "center 22%"
+            },
+            {
+              "src": "./media/life/family-group.jpg",
+              "alt": "Janine celebrating with her family",
+              "pos": "center 20%"
+            }
+          ],
+          "caption": "With my parents, siblings, and family."
+        },
+        "note": "Personal archive · Family moments"
       },
       {
         "id": "golf",
@@ -500,9 +516,10 @@
         "description": "Fresh air, unhurried focus, and enjoying the rhythm of a good swing on sunny mornings.",
         "visual": {
           "src": "./media/life/golf.jpg",
-          "alt": "Colorful gouache editorial illustration of Janine swinging a golf club on a sunlit green fairway",
-          "caption": "Illustrated edition · Patience and fresh air on the green."
-        }
+          "alt": "Stylized portrait avatar of Janine in burgundy and cream golf attire with a golf club on a sunlit fairway",
+          "caption": "Stylized avatar · Patience and fresh air on the green."
+        },
+        "note": "Custom likeness avatar · More real photos coming soon"
       },
       {
         "id": "baking",
@@ -511,20 +528,23 @@
         "description": "Measuring by feel, experimenting with warm flavours, and sharing something sweet fresh from the oven.",
         "visual": {
           "src": "./media/life/baking.jpg",
-          "alt": "Colorful gouache editorial illustration of Janine frosting a berry cake in a bright sunlit kitchen",
-          "caption": "Illustrated edition · Creativity you can share."
-        }
+          "alt": "Stylized portrait avatar of Janine in a burgundy apron decorating a homemade cake",
+          "caption": "Stylized avatar · Creativity you can share."
+        },
+        "note": "Custom likeness avatar · More real photos coming soon"
       },
       {
         "id": "dancing",
         "type": "life",
-        "title": "Dancing",
-        "description": "Pure joy in motion — letting good music clear my head and bring energy to the room.",
+        "title": "Dancing & celebrating",
+        "description": "Pure joy in motion — celebrating loved ones, letting good music clear my head, and bringing warmth to the room.",
         "visual": {
-          "src": "./media/life/dancing.jpg",
-          "alt": "Colorful gouache editorial illustration of Janine dancing joyfully in a flowing magenta-burgundy dress",
-          "caption": "Illustrated edition · Rhythm, colour, and movement."
-        }
+          "src": "./media/life/celebration-garden.jpg",
+          "alt": "Janine smiling and embracing friends in a sunlit garden framed by flowers",
+          "caption": "Celebration moments in the garden.",
+          "fit": "portrait"
+        },
+        "note": "Personal archive · Joy & celebration"
       },
       {
         "id": "new-experiences",
@@ -532,21 +552,39 @@
         "title": "New experiences",
         "description": "Staying curious, exploring unfamiliar places, and saying yes to stories that stretch my perspective.",
         "visual": {
-          "src": "./media/life/new-experiences.jpg",
-          "alt": "Colorful gouache editorial illustration of Janine exploring a sunlit coastal overlook with a camera and sketchbook",
-          "caption": "Illustrated edition · Curiosity beyond the familiar."
-        }
+          "src": "./media/life/new-experiences-real.jpg",
+          "alt": "Janine smiling warmly on sunlit stone steps in a floral navy and crimson dress",
+          "caption": "Out and about, making room for curiosity.",
+          "fit": "portrait"
+        },
+        "note": "Personal archive · Out & about"
       },
       {
         "id": "community",
         "type": "life",
         "title": "Community involvement",
-        "description": "Showing up for my community, listening closely, and helping open doors for the next generation.",
+        "description": "Showing up as a Tech Sis on duty — mentoring, learning alongside peers, and opening doors for women and girls in tech.",
         "visual": {
-          "src": "./media/life/community.jpg",
-          "alt": "Colorful gouache editorial illustration of Janine sharing ideas in an uplifting sunlit community circle under jacaranda trees",
-          "caption": "Illustrated edition · Growing together."
-        }
+          "collage": [
+            {
+              "src": "./media/life/tech-sis-group.jpg",
+              "alt": "Janine and fellow women in tech wearing Tech Sis on duty badges outdoors",
+              "pos": "center 20%"
+            },
+            {
+              "src": "./media/life/tech-sis-janine.jpg",
+              "alt": "Janine smiling in a leather jacket wearing a Tech Sis on duty badge",
+              "pos": "center 18%"
+            },
+            {
+              "src": "./media/life/tech-sis-friend.jpg",
+              "alt": "Fellow community member smiling in a Tech Sis on duty badge",
+              "pos": "center 18%"
+            }
+          ],
+          "caption": "Tech Sis on duty · Community moments."
+        },
+        "note": "Personal archive · Tech Sis community"
       }
     ]
   },
@@ -564,7 +602,7 @@
         "description": "Code, open-source contributions, data science notebooks, and digital-rights prototypes.",
         "icon": "./media/icons/github.svg",
         "cta": "Explore GitHub",
-        "url": "https://github.com/Uxer-Janine"
+        "url": "https://github.com/Uxer-Janine?tab=repositories"
       },
       {
         "id": "behance",

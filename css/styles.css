@@ -796,6 +796,45 @@ main {
   max-height: 180px;
 }
 
+/* Magazine Editorial Photo Collage (wide hero top + 2 side-by-side tiles below) */
+.visual-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.25fr 1fr;
+  gap: 8px;
+  height: 380px;
+  padding: 10px;
+  background: var(--paper-white);
+}
+
+.visual-collage .collage-tile {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--bg-ivory-deep);
+}
+
+.visual-collage .collage-tile:first-child {
+  grid-column: 1 / span 2;
+}
+
+.visual-collage .collage-tile img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.visual-frame.fit-portrait img {
+  max-height: 380px;
+  object-fit: cover;
+  object-position: center 18%;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+}
+
 .visual-caption {
   margin-top: 14px;
   font-size: 0.79rem;

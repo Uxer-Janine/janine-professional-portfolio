@@ -33,8 +33,25 @@ function createBookCoverButton(book) {
 }
 
 function renderVisual(visual, extraClass = '') {
-  if (!visual || !visual.src) return '';
-  const fitClass = visual.fit === 'logo' ? 'fit-logo' : extraClass;
+  if (!visual) return '';
+
+  if (Array.isArray(visual.collage) && visual.collage.length) {
+    const tiles = visual.collage
+      .map((item) => {
+        const pos = item.pos ? ` style="object-position: ${escapeHtml(item.pos)};"` : '';
+        return `<div class="collage-tile"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${pos} loading="lazy" decoding="async"></div>`;
+      })
+      .join('');
+    return `
+      <figure>
+        <div class="visual-frame visual-collage">${tiles}</div>
+        ${visual.caption ? `<figcaption class="visual-caption">${escapeHtml(visual.caption)}</figcaption>` : ''}
+      </figure>
+    `;
+  }
+
+  if (!visual.src) return '';
+  const fitClass = visual.fit === 'logo' ? 'fit-logo' : visual.fit === 'portrait' ? 'fit-portrait' : extraClass;
 
   if (visual.secondarySrc) {
     return `
@@ -85,10 +102,11 @@ function renderSpread(book, page, direction, pageIndex) {
   }
 
   if (page.type === 'life') {
+    const extraFit = page.visual && page.visual.fit === 'portrait' ? '' : 'fit-art';
     return `
       <div class="spread ${dirClass}">
         <div class="page-left">
-          ${renderVisual(page.visual, 'fit-art')}
+          ${renderVisual(page.visual, extraFit)}
         </div>
         <div class="page-right">
           <div class="editorial-main">
@@ -97,9 +115,7 @@ function renderSpread(book, page, direction, pageIndex) {
             <div class="editorial-rule" aria-hidden="true"></div>
             <p class="project-description">${escapeHtml(page.description)}</p>
           </div>
-          <div class="editorial-footer">
-            <p class="private-note">Custom editorial illustration inspired by Janine’s personal archive.</p>
-          </div>
+          ${page.note ? `<div class="editorial-footer"><p class="private-note">${escapeHtml(page.note)}</p></div>` : '<div class="editorial-footer"><p class="private-note">Life Outside Work · Personal edition</p></div>'}
         </div>
       </div>
     `;
