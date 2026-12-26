@@ -1022,7 +1022,7 @@ main {
    About Page — Warm Portrait Intro & Personal Booklets Shelf
    ========================================================================== */
 .about-hero {
-  padding: clamp(28px, 5vh, 56px) 0 clamp(44px, 7vh, 72px);
+  padding: clamp(24px, 4vh, 44px) 0 clamp(32px, 5vh, 48px);
 }
 
 .about-grid {
@@ -1099,7 +1099,7 @@ main {
 
 /* Personal Booklets Shelf (Life Outside Work + My Digital Footprint) */
 .about-library-section {
-  padding: clamp(40px, 6vh, 64px) 0 clamp(64px, 8vh, 96px);
+  padding: clamp(32px, 5vh, 48px) 0 clamp(56px, 7vh, 84px);
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -1124,13 +1124,14 @@ main {
   font-size: 0.96rem;
   color: var(--ink-muted);
   max-width: 540px;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .about-books-shelf {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 270px));
-  gap: clamp(20px, 3vw, 36px);
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: clamp(18px, 2.4vw, 30px);
+  align-items: stretch;
 }
 
 /* ==========================================================================
@@ -1235,15 +1236,29 @@ main {
 }
 
 @media (max-width: 560px) {
-  .book-shelf,
-  .about-books-shelf {
+  .book-shelf {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .book-cover {
+  .book-shelf .book-cover {
     aspect-ratio: 16 / 10;
     min-height: 168px;
+  }
+
+  .about-books-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .about-books-shelf .book-cover {
+    aspect-ratio: 3 / 4;
+    min-height: 200px;
+    padding: 18px 14px 18px 26px;
+  }
+
+  .about-books-shelf .book-title {
+    font-size: 1.2rem;
   }
 
   .book-topbar {
