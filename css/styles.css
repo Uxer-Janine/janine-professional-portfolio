@@ -644,6 +644,7 @@ main {
   position: relative;
   flex: 1 1 auto;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--paper-white);
 }
 
@@ -674,7 +675,7 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   min-height: 520px;
-  animation: pageReveal 0.28s var(--ease-editorial);
+
 }
 
 .spread > *,
@@ -682,32 +683,6 @@ main {
 .about-grid > *,
 .about-books-shelf > * {
   min-width: 0;
-}
-
-.spread.turn-prev {
-  animation: pageRevealPrev 0.28s var(--ease-editorial);
-}
-
-@keyframes pageReveal {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes pageRevealPrev {
-  from {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 /* Generous Gallery White Space Inside Both Pages */
@@ -1353,5 +1328,61 @@ main {
 
   .book-cover:hover {
     transform: none;
+  }
+}
+
+/* Shared paper motion for reader leaves and native document transitions. */
+@keyframes paperTurn {
+  0% { transform: perspective(1800px) rotateY(0deg); filter: brightness(1); }
+  45% { transform: perspective(1800px) rotateY(var(--turn-mid, -72deg)) skewY(var(--turn-curl, -2deg)); filter: brightness(.84); }
+  100% { transform: perspective(1800px) rotateY(var(--turn-end, -165deg)); filter: brightness(.96); }
+}
+.turn-leaf {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform-origin: left center;
+  box-shadow: 14px 8px 28px rgba(23,26,56,.19);
+  border-radius: 0 7px 16px 0;
+  animation: paperTurn 480ms cubic-bezier(.3,.05,.2,1) both;
+}
+.turn-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23,26,56,.13), transparent 12%, rgba(255,255,255,.2) 75%, rgba(23,26,56,.12));
+  pointer-events: none;
+}
+.turn-leaf-prev {
+  --turn-mid: 72deg;
+  --turn-end: 165deg;
+  --turn-curl: 2deg;
+  transform-origin: right center;
+  border-radius: 7px 0 0 16px;
+  box-shadow: -14px 8px 28px rgba(23,26,56,.19);
+}
+/* Real links preserve URLs/history; unsupported browsers navigate normally. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 480ms; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(root) {
+  z-index: 2;
+  backface-visibility: hidden;
+  transform-origin: left center;
+  animation: paperTurn 480ms cubic-bezier(.3,.05,.2,1) both;
+  box-shadow: 16px 0 40px rgba(23,26,56,.18);
+}
+html:not([data-edition="about"])::view-transition-old(root) {
+  --turn-mid: 72deg;
+  --turn-end: 165deg;
+  --turn-curl: 2deg;
+  transform-origin: right center;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
   }
 }

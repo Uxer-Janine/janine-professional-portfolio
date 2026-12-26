@@ -1,3 +1,5 @@
+import { PageTurn } from './page-turn.js';
+
 /* ==========================================================================
    Janine Makorre — Reusable Interactive Book Reader
    Accessible dialog, clickable TOC, URL hash deep links, keyboard & swipe
@@ -205,6 +207,7 @@ class LibraryReader {
     this.tocList = document.getElementById('book-toc-list');
     this.closeBtn = document.getElementById('close-book-btn');
     this.viewport = document.getElementById('book-spread-viewport');
+    this.pageTurn = new PageTurn(this.viewport);
     this.prevBtn = document.getElementById('prev-page-btn');
     this.nextBtn = document.getElementById('next-page-btn');
     this.counterEl = document.getElementById('page-counter');
@@ -278,9 +281,9 @@ class LibraryReader {
   }
 
   trapFocus(e) {
-    const focusables = this.dialog.querySelectorAll(
+    const focusables = [...this.dialog.querySelectorAll(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
+    )].filter(el => el.getClientRects().length);
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
@@ -298,6 +301,7 @@ class LibraryReader {
     const book = this.books.get(bookId);
     if (!book) return;
 
+    this.pageTurn.cancel();
     this.activeBook = book;
     this.pageIndex = Math.max(0, Math.min(pageIndex, book.pages.length - 1));
     this.triggerEl = triggerEl || document.querySelector(`[data-book-id="${bookId}"]`);
@@ -315,13 +319,16 @@ class LibraryReader {
       this.modal.classList.add('is-open');
     });
     document.body.classList.add('modal-open');
+    document.querySelectorAll('body > header, body > main, body > footer').forEach(el => { el.inert = true; });
     this.closeBtn.focus();
   }
 
   close() {
     if (!this.activeBook) return;
+    this.pageTurn.cancel();
     this.modal.classList.remove('is-open');
     document.body.classList.remove('modal-open');
+    document.querySelectorAll('body > header, body > main, body > footer').forEach(el => { el.inert = false; });
     this.activeBook = null;
 
     if (window.location.hash) {
@@ -331,7 +338,7 @@ class LibraryReader {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finish = () => {
       if (!this.activeBook) this.modal.hidden = true;
-      if (this.triggerEl) this.triggerEl.focus();
+      if (!this.activeBook && this.triggerEl) this.triggerEl.focus();
     };
     if (prefersReduced) {
       finish();
@@ -379,19 +386,24 @@ class LibraryReader {
     const clamped = Math.max(0, Math.min(newIndex, this.activeBook.pages.length - 1));
     if (clamped === this.pageIndex && this.viewport.innerHTML) return;
     this.pageIndex = clamped;
-    this.renderCurrent(direction, true);
+    this.renderCurrent(direction, true, true);
   }
 
-  renderCurrent(direction, updateHash) {
+  renderCurrent(direction, updateHash, animate = false) {
     const book = this.activeBook;
     const page = book.pages[this.pageIndex];
     const total = book.pages.length;
 
-    this.viewport.innerHTML = renderSpread(book, page, direction, this.pageIndex);
-    this.viewport.scrollTop = 0;
+    const hadFocus = this.viewport.contains(document.activeElement);
+    this.pageTurn.render(() => {
+      this.viewport.innerHTML = renderSpread(book, page, direction, this.pageIndex);
+      this.viewport.scrollTop = 0;
+    }, direction, animate);
+    if (hadFocus) this.viewport.focus({ preventScroll: true });
 
     this.prevBtn.disabled = this.pageIndex === 0;
     this.nextBtn.disabled = this.pageIndex === total - 1;
+    if (document.activeElement?.disabled) this.viewport.focus({ preventScroll: true });
     this.counterEl.textContent = `Page ${this.pageIndex + 1} of ${total}`;
 
     this.tocList.querySelectorAll('.toc-item-btn').forEach((btn, idx) => {
@@ -415,7 +427,10 @@ class LibraryReader {
 
   openFromHash() {
     const raw = window.location.hash.replace(/^#/, '');
-    if (!raw) return;
+    if (!raw) {
+      if (this.activeBook) this.close();
+      return;
+    }
     const [bookId, pageId] = raw.split('/');
     const book = this.books.get(bookId);
     if (!book) return;
