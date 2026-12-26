@@ -1,17 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=index.html#about">
-  <title>Janine Robi Makorre — About</title>
-  <link rel="canonical" href="https://uxer-janine.github.io/janine-professional-portfolio/#about">
-  <script>window.location.replace("index.html#about");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Janine Makorre</title>
+  <meta name="description" content="About Janine Makorre — Service and Product Designer with a background in Telecommunication and Information Engineering and a growing specialization in Data Science and AI.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Janine Makorre">
+  <meta property="og:title" content="About — Janine Makorre">
+  <meta property="og:description" content="Designing with people. Building with data.">
+  <meta property="og:image" content="./media/images/solo.jpg">
+
+  <!-- Favicon & Fonts -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<body
-  style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; padding: 60px 20px; color: #333;">
-  <p>Redirecting to <a href="index.html#about">About Janine Makorre &amp; My Foundation</a>...</p>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="wordmark" href="./index.html" aria-label="Janine Makorre — Home">
+        Janine Makorre<span class="wordmark-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="primary-nav">
+          <li><a href="./index.html">Work</a></li>
+          <li><a href="./about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Warm Personal Introduction -->
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="portrait-card">
+          <img src="./media/images/solo.jpg" alt="Portrait of Janine Makorre" width="683" height="1024">
+        </div>
+
+        <div class="about-copy">
+          <p class="section-kicker">About</p>
+          <h1 class="about-heading" id="about-heading">
+            The person<br>
+            <em>behind the work.</em>
+          </h1>
+          <p>
+            Hi, I’m Janine. I’m a Service and Product Designer with a background in Telecommunication and Information Engineering and a growing specialization in Data Science and AI.
+          </p>
+          <p>
+            Design helps me understand what people actually need. Engineering and data help me make sure what we build is practical, reliable, and holds up in the real world.
+          </p>
+          <p>
+            I care about how people experience systems every day — whether that’s navigating public services, contributing to open-source tools, or advancing girls’ and digital rights.
+          </p>
+
+          <div class="philosophy-note">
+            <p>“Designing with people. <em>Building with data.”</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Booklets Shelf: Life Outside Work & My Digital Footprint -->
+    <section class="about-library-section" aria-labelledby="personal-shelf-heading">
+      <div class="container">
+        <p class="section-kicker">Personal editions</p>
+        <h2 class="section-heading" id="personal-shelf-heading">Beyond the desk &amp; across the web</h2>
+        <p class="about-library-intro">
+          Flip through an illustrated booklet of life outside work, or open my digital footprint to find where my projects, writing, and inbox live.
+        </p>
+
+        <div class="about-books-shelf" id="about-book-shelf">
+          <noscript>
+            <p class="shelf-cue">Find me via the direct links in the footer below.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Accessible Open Book Dialog -->
+  <div class="book-modal" id="book-modal" hidden>
+    <div class="book-backdrop" aria-hidden="true"></div>
+    <div class="book-dialog" role="dialog" aria-modal="true" aria-labelledby="book-dialog-title">
+      <div class="book-topbar">
+        <div class="book-topbar-left">
+          <h2 class="book-dialog-title" id="book-dialog-title">Book Title</h2>
+        </div>
+        <div class="book-topbar-actions">
+          <button type="button" class="toc-toggle-btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="book-toc-drawer">
+            Contents ▾
+          </button>
+          <button type="button" class="close-book-btn" id="close-book-btn" aria-label="Close book">
+            Close ×
+          </button>
+        </div>
+      </div>
+
+      <div class="book-toc-drawer" id="book-toc-drawer" hidden>
+        <p class="toc-label">Jump directly to a page</p>
+        <ol class="toc-list" id="book-toc-list"></ol>
+      </div>
+
+      <div class="book-spread-viewport" id="book-spread-viewport" tabindex="0"></div>
+
+      <div class="book-controls">
+        <button type="button" class="page-nav-btn" id="prev-page-btn">← Previous</button>
+        <div class="page-progress">
+          <span class="page-counter" id="page-counter">Page 1 of 1</span>
+          <div class="page-dots" id="page-dots" aria-label="Page navigation"></div>
+        </div>
+        <button type="button" class="page-nav-btn" id="next-page-btn">Next →</button>
+      </div>
+
+      <div class="sr-only" id="book-live-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><strong>Janine Makorre</strong> · Nairobi, Kenya</p>
+      <ul class="footer-links" aria-label="Direct professional and contact links">
+        <li><a href="mailto:janinemakorre@gmail.com">Email</a></li>
+        <li><a href="https://github.com/Uxer-Janine?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.behance.net/janinemakorre" target="_blank" rel="noopener noreferrer">Behance</a></li>
+        <li><a href="https://dribbble.com/Janine_Robi" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
+        <li><a href="https://www.linkedin.com/in/janine-makorre-30a456179/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://medium.com/@janinemakorre" target="_blank" rel="noopener noreferrer">Medium</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/books.js"></script>
 </body>
-
 </html>

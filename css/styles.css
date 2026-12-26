@@ -1,0 +1,1357 @@
+/* ==========================================================================
+   Janine Makorre — Personal Library Design System
+   Tactile collector's book covers + luxury magazine editorial spreads
+   Brand Palette (preserved & WCAG 2.2 AA contrast-verified):
+     Warm Ivory:        #FFF9F3 (Canvas)
+     Linen Paper:       #FFFFFF (Editorial spreads)
+     Midnight Navy:     #171A38 (Primary ink & Book 01 cover)
+     Rich Burgundy:     #8F1748 (Signature brand accent & Book 02 cover)
+     Vibrant Raspberry: #B91C57 / #E83E79 (Interactive highlights & Book 06)
+     Soft Blush:        #F8DDE7 (Book 03 cover)
+     Warm Peach:        #FFD8C2 (Book 04 cover)
+     Deep Portrait Teal:#0E4D57 (Spine harmony echoed from solo.jpg)
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #FFF9F3;
+  --bg-ivory-deep: #F6EDE4;
+  --paper-white: #FFFFFF;
+  --paper-cream: #FCF8F3;
+  --paper-crease: #EFE5DC;
+
+  --ink-navy: #171A38;
+  --ink-body: #323854;
+  --ink-muted: #575E78;
+
+  --brand-burgundy: #8F1748;
+  --brand-burgundy-dark: #6E1037;
+  --accent-raspberry: #E83E79;
+  --accent-raspberry-aa: #B91C57;
+  --accent-teal: #0E4D57;
+  --surface-blush: #F8DDE7;
+  --surface-peach: #FFD8C2;
+
+  --border-hairline: rgba(23, 26, 56, 0.09);
+  --border-burgundy: rgba(143, 23, 72, 0.22);
+
+  --shadow-book: 0 18px 34px -12px rgba(23, 26, 56, 0.22), 0 4px 10px -2px rgba(23, 26, 56, 0.08);
+  --shadow-book-hover: 0 28px 48px -12px rgba(23, 26, 56, 0.28), 0 8px 18px -4px rgba(143, 23, 72, 0.16);
+  --shadow-spread: 0 36px 80px -20px rgba(23, 26, 56, 0.34), 0 6px 20px -4px rgba(23, 26, 56, 0.10);
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --max-width: 1120px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-ivory);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent-raspberry-aa);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 20px;
+  background: var(--ink-navy);
+  color: var(--bg-ivory);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 44px);
+}
+
+/* ==========================================================================
+   Minimal Header (Work | About — ready to grow cleanly)
+   ========================================================================== */
+.site-header {
+  padding: 28px 0 16px;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wordmark {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-navy);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.wordmark-dot {
+  color: var(--accent-raspberry);
+  font-size: 1.35rem;
+  line-height: 0.7;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 36px);
+  list-style: none;
+}
+
+.primary-nav a {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 6px 2px;
+  position: relative;
+  transition: color 0.2s var(--ease-editorial);
+}
+
+.primary-nav a:hover,
+.primary-nav a[aria-current="page"] {
+  color: var(--ink-navy);
+}
+
+.primary-nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.primary-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-burgundy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.primary-nav a:hover::after,
+.primary-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Work Landing — Immediate 5-Second Clarity & Personal Library Shelf
+   ========================================================================== */
+main {
+  flex: 1 0 auto;
+}
+
+.work-intro {
+  padding: clamp(24px, 4vh, 48px) 0 clamp(28px, 4.5vh, 48px);
+}
+
+.work-intro-inner {
+  max-width: 680px;
+}
+
+.intro-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-burgundy);
+  margin-bottom: 14px;
+}
+
+.work-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.6vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-navy);
+  margin-bottom: 16px;
+}
+
+.work-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brand-burgundy);
+}
+
+.intro-affiliation {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* Shelf Section */
+.library-section {
+  padding: 8px 0 clamp(64px, 9vh, 104px);
+}
+
+.shelf-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.shelf-cue {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.book-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   Tactile Closed Book Cover Component (Reusable across Work & About)
+   ========================================================================== */
+.book-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  min-height: 270px;
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.2vw, 26px) clamp(22px, 2.4vw, 28px) clamp(32px, 3vw, 40px);
+  border-radius: 5px 14px 14px 5px;
+  box-shadow: var(--shadow-book);
+  transition: transform 0.38s var(--ease-editorial), box-shadow 0.38s var(--ease-editorial);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Tactile cloth spine band & debossed crease */
+.book-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  background: rgba(0, 0, 0, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Layered paper edge on the right */
+.book-cover::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  right: 0;
+  width: 7px;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 249, 243, 0.85) 0px,
+    rgba(255, 249, 243, 0.85) 1.5px,
+    rgba(23, 26, 56, 0.10) 1.5px,
+    rgba(23, 26, 56, 0.10) 3px
+  );
+  border-radius: 0 10px 10px 0;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.book-cover:hover {
+  transform: translateY(-8px) rotate(-0.6deg);
+  box-shadow: var(--shadow-book-hover);
+}
+
+.book-cover:active {
+  transform: translateY(-3px);
+}
+
+.book-number {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  opacity: 0.82;
+  position: relative;
+  z-index: 3;
+}
+
+.book-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.42rem, 2.05vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin: auto 0;
+  padding-right: 8px;
+  position: relative;
+  z-index: 3;
+}
+
+.book-open-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  position: relative;
+  z-index: 3;
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-editorial);
+}
+
+.book-cover:hover .book-open-hint {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* Work Book Cover Themes */
+.book-cover[data-theme="navy"] {
+  background: linear-gradient(155deg, #1F244B 0%, #171A38 100%);
+  color: var(--bg-ivory);
+}
+
+.book-cover[data-theme="navy"]::before {
+  background: rgba(255, 216, 194, 0.14);
+  border-right-color: rgba(255, 216, 194, 0.35);
+}
+
+.book-cover[data-theme="burgundy"] {
+  background: linear-gradient(155deg, #A11D53 0%, #8F1748 100%);
+  color: var(--bg-ivory);
+}
+
+.book-cover[data-theme="burgundy"]::before {
+  background: rgba(248, 221, 231, 0.16);
+  border-right-color: rgba(248, 221, 231, 0.38);
+}
+
+.book-cover[data-theme="blush"] {
+  background: linear-gradient(155deg, #FBE7EF 0%, #F5D3E1 100%);
+  color: var(--ink-navy);
+  border: 1px solid rgba(143, 23, 72, 0.14);
+}
+
+.book-cover[data-theme="blush"]::before {
+  background: var(--brand-burgundy);
+  border-right-color: rgba(255, 255, 255, 0.3);
+}
+
+.book-cover[data-theme="peach"] {
+  background: linear-gradient(155deg, #FFE3D2 0%, #FBCBB0 100%);
+  color: var(--ink-navy);
+  border: 1px solid rgba(143, 23, 72, 0.14);
+}
+
+.book-cover[data-theme="peach"]::before {
+  background: var(--brand-burgundy);
+  border-right-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Vibrant, Joyful About Book Covers (WCAG AA contrast-verified) */
+.book-cover[data-theme="life-vivid"] {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(232, 62, 121, 0.28) 0%, rgba(232, 62, 121, 0) 52%),
+    radial-gradient(circle at 20% 88%, rgba(14, 77, 87, 0.18) 0%, rgba(14, 77, 87, 0) 56%),
+    linear-gradient(145deg, #FFE2C8 0%, #F9C9DA 55%, #FFD7BA 100%);
+  color: var(--ink-navy);
+  border: 1px solid rgba(143, 23, 72, 0.18);
+}
+
+.book-cover[data-theme="life-vivid"]::before {
+  background: linear-gradient(180deg, #0E4D57 0%, #166875 50%, #8F1748 100%);
+  border-right-color: rgba(255, 249, 243, 0.55);
+}
+
+.book-cover[data-theme="footprint-vivid"] {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(255, 216, 194, 0.34) 0%, rgba(255, 216, 194, 0) 48%),
+    radial-gradient(circle at 18% 92%, rgba(14, 77, 87, 0.52) 0%, rgba(14, 77, 87, 0) 58%),
+    linear-gradient(145deg, #C71F63 0%, #8F1748 54%, #2B1A4A 100%);
+  color: var(--bg-ivory);
+}
+
+.book-cover[data-theme="footprint-vivid"]::before {
+  background: linear-gradient(180deg, #FFD8C2 0%, #E83E79 52%, #171A38 100%);
+  border-right-color: rgba(255, 249, 243, 0.42);
+}
+
+/* ==========================================================================
+   Open Book Luxury Magazine Editorial Reader (Dialog Modal)
+   ========================================================================== */
+.book-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.5vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease-editorial), visibility 0.25s;
+}
+
+.book-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.book-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 26, 56, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.book-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  max-height: min(88vh, 760px);
+  background: var(--paper-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-spread);
+  border: 1px solid rgba(23, 26, 56, 0.10);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+.book-modal.is-open .book-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Quiet Editorial Folio Top Bar */
+.book-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  background: var(--bg-ivory);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.book-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.book-dialog-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.toc-toggle-btn,
+.close-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-navy);
+  background: var(--paper-white);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.toc-toggle-btn:hover,
+.toc-toggle-btn[aria-expanded="true"] {
+  background: var(--surface-blush);
+  border-color: var(--border-burgundy);
+  color: var(--brand-burgundy);
+}
+
+.close-book-btn:hover {
+  background: var(--ink-navy);
+  color: var(--bg-ivory);
+  border-color: var(--ink-navy);
+}
+
+/* Clickable Table of Contents Drawer */
+.book-toc-drawer {
+  background: #FCF5EE;
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 14px 28px 18px;
+  flex-shrink: 0;
+}
+
+.book-toc-drawer[hidden] {
+  display: none;
+}
+
+.toc-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-burgundy);
+  margin-bottom: 10px;
+}
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.toc-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.87rem;
+  color: var(--ink-body);
+  background: var(--paper-white);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.toc-item-btn:hover {
+  border-color: var(--border-burgundy);
+  color: var(--brand-burgundy);
+}
+
+.toc-item-btn[aria-current="true"] {
+  background: var(--surface-blush);
+  border-color: var(--brand-burgundy);
+  color: var(--brand-burgundy);
+  font-weight: 600;
+}
+
+.toc-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* Open Magazine Spread Viewport */
+.book-spread-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  background: var(--paper-white);
+}
+
+/* Subtle bookbinding center crease on desktop */
+@media (min-width: 860px) {
+  .book-spread-viewport::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 36px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to right,
+      rgba(23, 26, 56, 0) 0%,
+      rgba(23, 26, 56, 0.04) 47%,
+      rgba(23, 26, 56, 0.085) 50%,
+      rgba(23, 26, 56, 0.04) 53%,
+      rgba(23, 26, 56, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  min-height: 520px;
+  animation: pageReveal 0.28s var(--ease-editorial);
+}
+
+.spread > *,
+.book-shelf > *,
+.about-grid > *,
+.about-books-shelf > * {
+  min-width: 0;
+}
+
+.spread.turn-prev {
+  animation: pageRevealPrev 0.28s var(--ease-editorial);
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pageRevealPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Generous Gallery White Space Inside Both Pages */
+.page-left {
+  background: var(--paper-cream);
+  border-right: 1px solid var(--paper-crease);
+  padding: clamp(28px, 3.8vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-right {
+  background: var(--paper-white);
+  padding: clamp(32px, 4.4vw, 60px) clamp(28px, 4.4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.editorial-header {
+  margin-bottom: 24px;
+}
+
+.editorial-main {
+  margin: auto 0;
+  max-width: 39ch;
+}
+
+.editorial-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Visual Evidence Presentation (Museum Matting) */
+.visual-frame {
+  background: var(--paper-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: 0 14px 32px -14px rgba(23, 26, 56, 0.14);
+  overflow: hidden;
+}
+
+.visual-frame img {
+  width: 100%;
+  max-height: 350px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--paper-white);
+}
+
+.visual-frame.fit-art {
+  padding: 10px;
+  background: var(--paper-white);
+}
+
+.visual-frame.fit-art img {
+  max-height: 380px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.visual-frame.fit-logo {
+  padding: 40px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  background: var(--bg-ivory);
+}
+
+.visual-frame.fit-logo img {
+  max-height: 108px;
+  width: auto;
+  background: transparent;
+}
+
+.visual-dual-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.visual-dual-stack img {
+  max-height: 180px;
+}
+
+/* Magazine Editorial Photo Collage (balanced framing so every face fits cleanly) */
+.visual-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.4fr 1fr;
+  gap: 8px;
+  height: 410px;
+  padding: 10px;
+  background: var(--paper-white);
+}
+
+.visual-collage .collage-tile {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--bg-ivory-deep);
+}
+
+.visual-collage .collage-tile:first-child {
+  grid-column: 1 / span 2;
+}
+
+.visual-collage .collage-tile img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.visual-frame.fit-portrait {
+  padding: 12px;
+  background: var(--paper-white);
+}
+
+.visual-frame.fit-portrait img {
+  max-height: 400px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.visual-caption {
+  margin-top: 14px;
+  font-size: 0.79rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+}
+
+/* Luxury Editorial Typography & Hierarchy */
+.page-eyebrow {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-burgundy);
+  margin-bottom: 14px;
+}
+
+.project-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink-navy);
+}
+
+.editorial-rule {
+  width: 38px;
+  height: 1.5px;
+  background: var(--brand-burgundy);
+  margin: 20px 0 22px;
+  opacity: 0.7;
+}
+
+.project-description {
+  font-size: 1rem;
+  color: var(--ink-body);
+  line-height: 1.78;
+}
+
+/* Quiet Magazine Colophon Metadata */
+.project-colophon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.colophon-status {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--ink-navy);
+  letter-spacing: 0.01em;
+}
+
+.colophon-tags {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform 0.2s var(--ease-editorial), background-color 0.2s ease, color 0.2s ease;
+}
+
+.link-btn-primary {
+  background: var(--brand-burgundy);
+  color: var(--bg-ivory);
+}
+
+.link-btn-primary:hover {
+  background: var(--brand-burgundy-dark);
+  transform: translateY(-1px);
+}
+
+.link-btn-secondary {
+  background: transparent;
+  color: var(--ink-navy);
+  border: 1px solid rgba(23, 26, 56, 0.26);
+}
+
+.link-btn-secondary:hover {
+  background: var(--ink-navy);
+  color: var(--bg-ivory);
+  border-color: var(--ink-navy);
+  transform: translateY(-1px);
+}
+
+.private-note {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Opening Statement Spread (Book 04 Page 1) */
+.opening-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2.15vw, 1.72rem);
+  font-style: italic;
+  line-height: 1.46;
+  color: var(--ink-navy);
+  padding-left: 22px;
+  border-left: 2.5px solid var(--brand-burgundy);
+}
+
+/* Digital Footprint Platform Spread (Book 06) */
+.platform-emblem-card {
+  width: 156px;
+  height: 156px;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 216, 194, 0.45) 0%, rgba(255, 216, 194, 0) 60%),
+    var(--bg-ivory);
+  border: 1.5px solid var(--border-burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 16px 34px -12px rgba(143, 23, 72, 0.22);
+}
+
+.platform-emblem-card img {
+  width: 58px;
+  height: 58px;
+}
+
+.platform-handle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brand-burgundy);
+  margin-top: 8px;
+}
+
+/* Bottom Controls Bar inside Open Book */
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--bg-ivory);
+  border-top: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.page-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-navy);
+  background: var(--paper-white);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+  background: var(--brand-burgundy);
+  border-color: var(--brand-burgundy);
+  color: var(--bg-ivory);
+}
+
+.page-nav-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.page-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.page-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(23, 26, 56, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.page-dot:hover {
+  background: var(--accent-raspberry-aa);
+}
+
+.page-dot[aria-current="true"] {
+  background: var(--brand-burgundy);
+  transform: scale(1.28);
+}
+
+/* ==========================================================================
+   About Page — Warm Portrait Intro & Personal Booklets Shelf
+   ========================================================================== */
+.about-hero {
+  padding: clamp(24px, 4vh, 44px) 0 clamp(32px, 5vh, 48px);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.portrait-card {
+  position: relative;
+  max-width: 350px;
+  width: 100%;
+  border-radius: 175px 175px 24px 24px;
+  overflow: hidden;
+  border: 4px solid var(--paper-white);
+  box-shadow: 0 22px 48px -16px rgba(23, 26, 56, 0.22);
+  aspect-ratio: 4 / 5;
+  background: var(--bg-ivory-deep);
+}
+
+.portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.about-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-navy);
+  margin-bottom: 20px;
+}
+
+.about-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brand-burgundy);
+}
+
+.about-copy p {
+  font-size: 1.03rem;
+  color: var(--ink-body);
+  line-height: 1.76;
+  margin-bottom: 16px;
+  max-width: 550px;
+}
+
+.philosophy-note {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: var(--paper-white);
+  border-left: 3px solid var(--brand-burgundy);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: 0 8px 22px -12px rgba(23, 26, 56, 0.10);
+  max-width: 440px;
+}
+
+.philosophy-note p {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--ink-navy);
+  margin: 0;
+}
+
+.philosophy-note em {
+  font-style: italic;
+  color: var(--brand-burgundy);
+}
+
+/* Personal Booklets Shelf (Life Outside Work + My Digital Footprint) */
+.about-library-section {
+  padding: clamp(32px, 5vh, 48px) 0 clamp(56px, 7vh, 84px);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.section-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-burgundy);
+  margin-bottom: 10px;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 600;
+  color: var(--ink-navy);
+  margin-bottom: 10px;
+}
+
+.about-library-intro {
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  max-width: 540px;
+  margin-bottom: 28px;
+}
+
+.about-books-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: clamp(18px, 2.4vw, 30px);
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   Discreet Footer (Direct Access to Email & All Platforms)
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-hairline);
+  padding: 28px 0 36px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+
+.footer-brand {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.footer-brand strong {
+  color: var(--ink-navy);
+  font-weight: 600;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 0.18s ease;
+}
+
+.footer-links a:hover {
+  color: var(--brand-burgundy);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .book-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-cover {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 859px) {
+  .book-modal {
+    padding: 0;
+  }
+
+  .book-dialog {
+    max-width: 100%;
+    max-height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .spread {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .page-left {
+    border-right: none;
+    border-bottom: 1px solid var(--paper-crease);
+    padding: 22px 20px;
+  }
+
+  .page-right {
+    padding: 26px 20px 32px;
+  }
+
+  .page-dots {
+    display: none;
+  }
+
+  .visual-collage {
+    height: 330px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .portrait-card {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .book-shelf {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .book-shelf .book-cover {
+    aspect-ratio: 16 / 10;
+    min-height: 168px;
+  }
+
+  .about-books-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .about-books-shelf .book-cover {
+    aspect-ratio: 3 / 4;
+    min-height: 200px;
+    padding: 18px 14px 18px 26px;
+  }
+
+  .about-books-shelf .book-title {
+    font-size: 1.2rem;
+  }
+
+  .book-topbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .book-dialog-title {
+    font-size: 1rem;
+  }
+
+  .toc-toggle-btn,
+  .close-book-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .book-controls {
+    padding: 10px 14px;
+  }
+
+  .page-nav-btn {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .book-cover:hover {
+    transform: none;
+  }
+}

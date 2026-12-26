@@ -1,0 +1,660 @@
+{
+  "site": {
+    "name": "Janine Makorre",
+    "philosophy": [
+      "Designing with people.",
+      "Building with data."
+    ],
+    "affiliation": "Directorate of eCitizen Services",
+    "email": "janinemakorre@gmail.com"
+  },
+  "workBooks": [
+    {
+      "id": "data-ai",
+      "number": "01",
+      "title": "Data & AI",
+      "theme": "navy",
+      "pages": [
+        {
+          "id": "civic-guide",
+          "type": "project",
+          "title": "Civic Guide",
+          "description": "An intelligent, multilingual assistant designed to make Kenyan public services easier to understand, navigate and access. Currently building its verified government guide and accuracy checks before launch.",
+          "status": "In development · Private repository",
+          "tags": [
+            "Public Services",
+            "Civic AI",
+            "Knowledge Base"
+          ],
+          "visual": {
+            "src": "./media/work/civic-guide-architecture.svg",
+            "alt": "Civic Guide system pipeline showing completed official government knowledge base and 60-question benchmark alongside planned AI assistant stages",
+            "caption": "Current progress: verified government guide and accuracy tests built; assistant coming next.",
+            "fit": "contain"
+          },
+          "links": [],
+          "note": "Private repository in active development — not yet publicly deployed."
+        },
+        {
+          "id": "gaia-agent",
+          "type": "project",
+          "title": "GAIA Research Agent",
+          "description": "A free AI research assistant built to run on a personal laptop — searching the web, reading files, and transcribing audio without paid AI subscriptions.",
+          "status": "Local prototype · Tested on 20 course questions",
+          "tags": [
+            "AI Agents",
+            "Python",
+            "Evaluation"
+          ],
+          "visual": {
+            "src": "./media/work/gaia-huggingface-project.jpg",
+            "alt": "Public Hugging Face Space overview page for Janine Makorre's local-first GAIA Research Agent",
+            "caption": "Project overview hosted on Hugging Face; the assistant runs locally at zero API cost.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/huggingface-gaia-agent"
+            },
+            {
+              "label": "Hugging Face Space",
+              "url": "https://huggingface.co/spaces/Makorre1/huggingface-gaia-agent"
+            }
+          ]
+        },
+        {
+          "id": "renewable-energy",
+          "type": "project",
+          "title": "Kenya Renewable Energy Forecasting",
+          "description": "Analyzed Kenya's national electricity data to forecast seasonal power demand and support cleaner energy planning.",
+          "status": "Completed analysis · Collaborative project",
+          "tags": [
+            "Time-Series Forecasting",
+            "Clean Energy",
+            "Python"
+          ],
+          "visual": {
+            "src": "./media/work/renewable-energy-sarimax.png",
+            "alt": "SARIMAX time-series forecast visualization from the Kenya Renewable Energy Forecasting repository",
+            "caption": "Seasonal electricity demand forecast from the project repository.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/Renewable-Energy-Forecasting"
+            }
+          ]
+        },
+        {
+          "id": "flightrisk",
+          "type": "project",
+          "title": "FlightRisk",
+          "description": "Explored decades of aviation accident records to see how aircraft type and flight conditions relate to injury severity.",
+          "status": "Completed exploratory analysis",
+          "tags": [
+            "Data Analysis",
+            "Safety Records",
+            "Visualization"
+          ],
+          "visual": {
+            "src": "./media/work/flightrisk-fatal-injuries.png",
+            "alt": "Bar chart showing average fatal injuries by aircraft make from the FlightRisk Aviation Accident Analysis repository",
+            "caption": "Average fatal injuries compared across aircraft makes.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/FlightRisk-Aviation-Accident-Analysis"
+            }
+          ]
+        },
+        {
+          "id": "financial-guardian",
+          "type": "project",
+          "title": "Financial Guardian AI",
+          "description": "Studied mobile-loan borrowing patterns on synthetic data to spot overlapping loans linked to hidden debt spirals and default risk.",
+          "status": "Completed group project · Synthetic data",
+          "tags": [
+            "Risk Modeling",
+            "Machine Learning",
+            "Python"
+          ],
+          "visual": {
+            "src": "./media/work/financial-guardian-active-loans.png",
+            "alt": "Boxplot from Phase4_Project_Notebook.ipynb comparing the number of active loans for defaulted versus non-defaulted users",
+            "caption": "Active mobile loans compared across defaulted and non-defaulted borrowers.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/Financial-Guardian-AI-Unmasking-Hidden-Debt-Webs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "service-product-design",
+      "number": "02",
+      "title": "Service & Product Design",
+      "theme": "burgundy",
+      "pages": [
+        {
+          "id": "kenya-connect",
+          "type": "project",
+          "title": "Kenya Connect",
+          "description": "Redesigned the money-transfer onboarding flow so senders see clear, upfront fees before committing to pay.",
+          "status": "Service & UX design case study",
+          "tags": [
+            "Service Design",
+            "Remittance",
+            "Onboarding"
+          ],
+          "visual": {
+            "src": "./media/work/kenya-connect.png",
+            "alt": "Kenya Connect remittance onboarding interface and service design showcase from Behance",
+            "caption": "Transparent remittance onboarding showcase.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on Behance",
+              "url": "https://www.behance.net/gallery/258354567/Kenya-Connect-Redesign"
+            }
+          ]
+        },
+        {
+          "id": "maziwalink",
+          "type": "project",
+          "title": "MaziwaLink",
+          "description": "Designed a clear payment tracker helping dairy farmers follow every litre from delivery to money received.",
+          "status": "Service design & web dashboard",
+          "tags": [
+            "Service Design",
+            "AgriTech",
+            "Payment Visibility"
+          ],
+          "visual": {
+            "src": "./media/work/maziwalink.png",
+            "alt": "MaziwaLink dairy farmer payment tracking interface showing milk delivered, earned, released, and owed balances",
+            "caption": "Farmer payout overview from milk delivered to balance owed.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on Behance",
+              "url": "https://www.behance.net/gallery/258412591/MaziwaLink"
+            }
+          ]
+        },
+        {
+          "id": "trendsphere-boost",
+          "type": "project",
+          "title": "Trendsphere Boost",
+          "description": "Brought content ideas, scheduling, and performance insights together into one calm creator workspace.",
+          "status": "Product design concept · Web & tablet",
+          "tags": [
+            "Product Design",
+            "Creator Tools",
+            "Dashboard UI"
+          ],
+          "visual": {
+            "src": "./media/work/trendsphere-boost.png",
+            "alt": "Trendsphere Boost desktop and tablet interface combining content bank, scheduling, and engagement overview",
+            "caption": "Desktop and tablet workspace concept.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on Behance",
+              "url": "https://www.behance.net/gallery/258433681/Trendsphere-Boost"
+            }
+          ]
+        },
+        {
+          "id": "cold-data-technologies",
+          "type": "project",
+          "title": "Cold Data Technologies",
+          "description": "Unified student records, staff management, departments, and payroll into a single school administration dashboard.",
+          "status": "Web application UI/UX design",
+          "tags": [
+            "Product Design",
+            "School Admin",
+            "Dashboard UI"
+          ],
+          "visual": {
+            "src": "./media/work/cold-data-technologies.png",
+            "alt": "Cold Data Technologies unified school administration dashboard for students, employees, departments, and payroll",
+            "caption": "Connected school administration dashboard.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on Behance",
+              "url": "https://www.behance.net/gallery/258418597/Cold-Data-Technologies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-source",
+      "number": "03",
+      "title": "Open Source",
+      "theme": "blush",
+      "pages": [
+        {
+          "id": "wiki-education",
+          "type": "project",
+          "title": "Wiki Education Dashboard",
+          "description": "Contributed merged code to Wikipedia's classroom platform (PR #7204) and designed a proposed side-by-side workspace to help student editors verify citations.",
+          "status": "PR #7204 merged Oct 2026 · Evidence Lab UX proposed",
+          "tags": [
+            "Wiki Education",
+            "React PR Merged",
+            "UX Proposal"
+          ],
+          "visual": {
+            "src": "./media/work/evidence-lab-proposal.png",
+            "alt": "Proposed Evidence Lab claim-verification workspace designed for Wiki Education",
+            "caption": "Proposed Evidence Lab design (concept only, not a shipped app).",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "Merged PR #7204",
+              "url": "https://github.com/WikiEducationFoundation/WikiEduDashboard/pull/7204"
+            },
+            {
+              "label": "Live Showcase",
+              "url": "https://uxer-janine.github.io/outreachy-2026-claim-verification/"
+            },
+            {
+              "label": "Behance",
+              "url": "https://www.behance.net/gallery/258413267/Wikipedia-Claim-source-verfification-UX"
+            }
+          ]
+        },
+        {
+          "id": "wikipedia-verification",
+          "type": "project",
+          "title": "Wikipedia Verification Pilot & Guide",
+          "description": "Tested how reliably claims match cited sources in a small pilot and wrote a step-by-step Wikimedia Phabricator guide for new contributors.",
+          "status": "Published community resources",
+          "tags": [
+            "Wikimedia",
+            "Documentation",
+            "Community Guide"
+          ],
+          "visual": {
+            "src": "./media/work/wikipedia-verification-chain.svg",
+            "alt": "Verification chain illustration from the Wikipedia claim-source benchmark pilot repository",
+            "caption": "Claim-to-source checking workflow from the pilot repository.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "GitHub Pilot",
+              "url": "https://github.com/Uxer-Janine/claim-source-benchmark-pilot"
+            },
+            {
+              "label": "Phabricator Guide",
+              "url": "https://medium.com/@janinemakorre/how-to-submit-your-outreachy-proposal-on-wikimedia-phabricator-a-step-by-step-guide-d90b8ca69d86"
+            }
+          ]
+        },
+        {
+          "id": "fedora-ocr",
+          "type": "project",
+          "title": "Fedora Multilingual OCR & Docs",
+          "description": "Tested how accurately open-source text-reading tools handle Swahili and French documents, and wrote setup guides for Fedora and RamaLama contributors.",
+          "status": "Contribution period completed (Jan–Oct 2026)",
+          "tags": [
+            "Fedora",
+            "Swahili & French OCR",
+            "Technical Writing"
+          ],
+          "visual": {
+            "src": "./media/work/fedora-word-count.png",
+            "alt": "Bar chart comparing word counts extracted across Swahili and French OCR evaluation documents",
+            "caption": "Word counts extracted across Swahili and French test documents.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "GitHub Repository",
+              "url": "https://github.com/Uxer-Janine/outreachy-docling-task"
+            },
+            {
+              "label": "Showcase",
+              "url": "https://uxer-janine.github.io/outreachy-portfolio/"
+            }
+          ]
+        },
+        {
+          "id": "oppia",
+          "type": "project",
+          "title": "Oppia Foundation",
+          "description": "Observed primary school children using interactive math lessons on laptops to simplify navigation and translate lessons into Swahili.",
+          "status": "Usability study & Swahili localization (2024–2025)",
+          "tags": [
+            "Oppia",
+            "UX Research",
+            "Swahili Localization"
+          ],
+          "visual": {
+            "src": "./media/work/oppia-topic-page.png",
+            "alt": "Existing Oppia Place Values topic page evaluated during usability sessions",
+            "caption": "Existing Oppia lesson page evaluated in student sessions.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "Explore Showcase",
+              "url": "https://uxer-janine.github.io/oppia-project-showcase/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tech-human-rights",
+      "number": "04",
+      "title": "Tech for Human Rights",
+      "theme": "peach",
+      "pages": [
+        {
+          "id": "opening",
+          "type": "opening",
+          "eyebrow": "Preface · Roots & Purpose",
+          "title": "Why this work matters",
+          "quote": "I come from a community where patriarchal practices such as FGM, child marriage and gender-based violence have disproportionately affected girls. These realities have shaped my advocacy and my interest in using technology to advance human and digital rights.",
+          "body": "This edition gathers independent digital-rights experiments alongside community partnerships in Kuria, Kenya. Sensitive community records are intentionally kept private."
+        },
+        {
+          "id": "campus-shield",
+          "type": "project",
+          "title": "CampusShield",
+          "description": "An experimental, privacy-first concept showing how university students could report campus incidents safely using Tor without exposing their identity.",
+          "status": "Independent micro-project · Interactive proof of concept",
+          "tags": [
+            "Tor",
+            "Privacy by Design",
+            "Digital Rights"
+          ],
+          "visual": {
+            "src": "./media/work/campus-shield-desktop.png",
+            "alt": "CampusShield desktop landing page screenshot showing privacy-first simulated incident reporting interface",
+            "caption": "Interactive demonstration (clearly distinguished from a live reporting service).",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "Live Demo",
+              "url": "https://uxer-janine.github.io/campus-shield/"
+            },
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/campus-shield"
+            }
+          ]
+        },
+        {
+          "id": "sauti-salama",
+          "type": "project",
+          "title": "Sauti Salama",
+          "description": "Researched documented online threats facing Kenyan journalists and designed a practical digital-safety toolkit concept assessing how Tor can help.",
+          "status": "Independent research & toolkit concept",
+          "tags": [
+            "Digital Safety",
+            "Journalist Protection",
+            "Tor"
+          ],
+          "visual": {
+            "src": "./media/work/sauti-salama-digital-threats.png",
+            "secondarySrc": "./media/work/sauti-salama-internet-freedom.png",
+            "secondaryAlt": "Matplotlib chart showing Kenya internet freedom score trend from 2024 to 2025",
+            "alt": "Matplotlib bar chart showing distribution of documented digital threats in Kenya from the Sauti Salama repository",
+            "caption": "Exploratory charts from the Sauti Salama digital threat research.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/sauti-salama"
+            }
+          ]
+        },
+        {
+          "id": "kuria-girl-child",
+          "type": "project",
+          "title": "Kuria Girl Child Development Center",
+          "description": "Redesigned the center's website to share grassroots anti-FGM advocacy with dignity and connect with partners supporting girls' education.",
+          "status": "Community partnership · Website redesign",
+          "tags": [
+            "Girls' Rights",
+            "Community Advocacy",
+            "Web Design"
+          ],
+          "visual": {
+            "src": "./media/work/kuria-girl-child.png",
+            "alt": "Kuria Girl Child Development Center website redesign visual from Behance",
+            "caption": "Website redesign showcase published on Behance.",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "View on Behance",
+              "url": "https://www.behance.net/gallery/258432907/Kuria-Girl-Child-Development-Center"
+            }
+          ]
+        },
+        {
+          "id": "childslife-kuria",
+          "type": "project",
+          "title": "ChildsLife Kenya & Kuria Outreach",
+          "description": "Improving outreach and reporting tools with ChildsLife Kenya alongside community sessions in Kuria supporting girls' education and bodily autonomy.",
+          "status": "Community involvement · Ongoing",
+          "tags": [
+            "Girls' Rights",
+            "Community Sensitisation",
+            "Service Design"
+          ],
+          "visual": {
+            "src": "./media/work/childslife-logo.png",
+            "alt": "ChildsLife Kenya organization mark",
+            "caption": "Internal systems and student records remain confidential.",
+            "fit": "logo"
+          },
+          "links": [],
+          "note": "No public case study is published to protect community confidentiality."
+        }
+      ]
+    }
+  ],
+  "lifeBook": {
+    "id": "life-outside-work",
+    "number": "05",
+    "title": "Life Outside Work",
+    "theme": "life-vivid",
+    "pages": [
+      {
+        "id": "family",
+        "type": "life",
+        "title": "Spending time with my family",
+        "description": "Long conversations, shared milestones, and laughter with the people who keep me grounded.",
+        "visual": {
+          "collage": [
+            {
+              "src": "./media/life/family-parents.jpg",
+              "alt": "Janine smiling with her parents",
+              "pos": "center 25%"
+            },
+            {
+              "src": "./media/life/family-siblings.jpg",
+              "alt": "Janine embracing her siblings",
+              "pos": "center 10%"
+            },
+            {
+              "src": "./media/life/family-group.jpg",
+              "alt": "Janine celebrating with her family",
+              "pos": "center 15%"
+            }
+          ],
+          "caption": "With my parents, siblings, and family."
+        },
+        "note": "Personal archive · Family moments"
+      },
+      {
+        "id": "golf",
+        "type": "life",
+        "title": "Golf",
+        "description": "Fresh air, unhurried focus, and enjoying the rhythm of a good swing on sunny mornings.",
+        "visual": {
+          "src": "./media/life/golf.jpg",
+          "alt": "Stylized portrait avatar of Janine in burgundy and cream golf attire with a golf club on a sunlit fairway",
+          "caption": "Stylized avatar · Patience and fresh air on the green."
+        },
+        "note": "Custom likeness avatar · More real photos coming soon"
+      },
+      {
+        "id": "baking",
+        "type": "life",
+        "title": "Baking",
+        "description": "Measuring by feel, experimenting with warm flavours, and sharing something sweet fresh from the oven.",
+        "visual": {
+          "src": "./media/life/baking.jpg",
+          "alt": "Stylized portrait avatar of Janine in a burgundy apron decorating a homemade cake",
+          "caption": "Stylized avatar · Creativity you can share."
+        },
+        "note": "Custom likeness avatar · More real photos coming soon"
+      },
+      {
+        "id": "dancing",
+        "type": "life",
+        "title": "Dancing & celebrating",
+        "description": "Pure joy in motion — celebrating loved ones, letting good music clear my head, and bringing warmth to the room.",
+        "visual": {
+          "src": "./media/life/celebration-garden.jpg",
+          "alt": "Janine smiling and embracing friends in a sunlit garden framed by flowers",
+          "caption": "Celebration moments in the garden.",
+          "fit": "portrait"
+        },
+        "note": "Personal archive · Joy & celebration"
+      },
+      {
+        "id": "new-experiences",
+        "type": "life",
+        "title": "New experiences",
+        "description": "Staying curious, exploring unfamiliar places, and saying yes to stories that stretch my perspective.",
+        "visual": {
+          "src": "./media/life/new-experiences-real.jpg",
+          "alt": "Janine smiling warmly on sunlit stone steps in a floral navy and crimson dress",
+          "caption": "Out and about, making room for curiosity.",
+          "fit": "portrait"
+        },
+        "note": "Personal archive · Out & about"
+      },
+      {
+        "id": "community",
+        "type": "life",
+        "title": "Community involvement",
+        "description": "Showing up as a Tech Sis on duty — mentoring, learning alongside peers, and opening doors for women and girls in tech.",
+        "visual": {
+          "collage": [
+            {
+              "src": "./media/life/tech-sis-group.jpg",
+              "alt": "Janine and fellow women in tech wearing Tech Sis on duty badges outdoors",
+              "pos": "center 12%"
+            },
+            {
+              "src": "./media/life/tech-sis-janine.jpg",
+              "alt": "Janine smiling in a leather jacket wearing a Tech Sis on duty badge",
+              "pos": "center 6%"
+            },
+            {
+              "src": "./media/life/tech-sis-friend.jpg",
+              "alt": "Fellow community member smiling in a Tech Sis on duty badge",
+              "pos": "center 12%"
+            }
+          ],
+          "caption": "Tech Sis on duty · Community moments."
+        },
+        "note": "Personal archive · Tech Sis community"
+      }
+    ]
+  },
+  "footprintBook": {
+    "id": "digital-footprint",
+    "number": "06",
+    "title": "My Digital Footprint",
+    "theme": "footprint-vivid",
+    "pages": [
+      {
+        "id": "github",
+        "type": "platform",
+        "title": "GitHub",
+        "handle": "@Uxer-Janine",
+        "description": "Code, open-source contributions, data science notebooks, and digital-rights prototypes.",
+        "icon": "./media/icons/github.svg",
+        "cta": "Explore GitHub",
+        "url": "https://github.com/Uxer-Janine?tab=repositories"
+      },
+      {
+        "id": "behance",
+        "type": "platform",
+        "title": "Behance",
+        "handle": "behance.net/janinemakorre",
+        "description": "Visual case studies for service design, product interfaces, and community platforms.",
+        "icon": "./media/icons/behance.svg",
+        "cta": "View Behance",
+        "url": "https://www.behance.net/janinemakorre"
+      },
+      {
+        "id": "dribbble",
+        "type": "platform",
+        "title": "Dribbble",
+        "handle": "dribbble.com/Janine_Robi",
+        "description": "Interface concepts, visual experiments, and interaction explorations.",
+        "icon": "./media/icons/dribbble.svg",
+        "cta": "View Dribbble",
+        "url": "https://dribbble.com/Janine_Robi"
+      },
+      {
+        "id": "linkedin",
+        "type": "platform",
+        "title": "LinkedIn",
+        "handle": "Janine Makorre",
+        "description": "Professional updates, collaborations, and community connections.",
+        "icon": "./media/icons/linkedin.svg",
+        "cta": "Connect on LinkedIn",
+        "url": "https://www.linkedin.com/in/janine-makorre-30a456179/"
+      },
+      {
+        "id": "medium",
+        "type": "platform",
+        "title": "Medium",
+        "handle": "@janinemakorre",
+        "description": "Practical open-source contributor guides and reflections.",
+        "icon": "./media/icons/medium.svg",
+        "cta": "Read on Medium",
+        "url": "https://medium.com/@janinemakorre"
+      },
+      {
+        "id": "email",
+        "type": "platform",
+        "title": "Email",
+        "handle": "janinemakorre@gmail.com",
+        "description": "Say hello for design conversations, research collaborations, or community work.",
+        "icon": "./media/icons/envelope.svg",
+        "cta": "Send an email",
+        "url": "mailto:janinemakorre@gmail.com",
+        "external": false
+      }
+    ]
+  }
+}
