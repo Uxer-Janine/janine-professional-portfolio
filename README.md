@@ -22,6 +22,7 @@ A personal library website built with plain HTML, modular CSS, vanilla JavaScrip
 ├── media/
 │   ├── images/         # Portrait (solo.jpg)
 │   ├── work/           # Authentic verified project visuals + PROVENANCE.md
+│   ├── life/           # Real personal/community photo collages + custom Golf/Baking avatars
 │   └── icons/          # MIT-licensed Bootstrap platform icons
 ├── robots.txt
 └── sitemap.xml
