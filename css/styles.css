@@ -796,13 +796,13 @@ main {
   max-height: 180px;
 }
 
-/* Magazine Editorial Photo Collage (wide hero top + 2 side-by-side tiles below) */
+/* Magazine Editorial Photo Collage (balanced framing so every face fits cleanly) */
 .visual-collage {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1.25fr 1fr;
+  grid-template-rows: 1.4fr 1fr;
   gap: 8px;
-  height: 380px;
+  height: 410px;
   padding: 10px;
   background: var(--paper-white);
 }
@@ -827,12 +827,18 @@ main {
   object-fit: cover;
 }
 
+.visual-frame.fit-portrait {
+  padding: 12px;
+  background: var(--paper-white);
+}
+
 .visual-frame.fit-portrait img {
-  max-height: 380px;
-  object-fit: cover;
-  object-position: center 18%;
-  aspect-ratio: 4 / 5;
+  max-height: 400px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
   margin: 0 auto;
+  border-radius: 8px;
 }
 
 .visual-caption {
@@ -1262,6 +1268,10 @@ main {
 
   .page-dots {
     display: none;
+  }
+
+  .visual-collage {
+    height: 330px;
   }
 
   .about-grid {

@@ -492,17 +492,17 @@
             {
               "src": "./media/life/family-parents.jpg",
               "alt": "Janine smiling with her parents",
-              "pos": "center 22%"
+              "pos": "center 25%"
             },
             {
               "src": "./media/life/family-siblings.jpg",
               "alt": "Janine embracing her siblings",
-              "pos": "center 22%"
+              "pos": "center 10%"
             },
             {
               "src": "./media/life/family-group.jpg",
               "alt": "Janine celebrating with her family",
-              "pos": "center 20%"
+              "pos": "center 15%"
             }
           ],
           "caption": "With my parents, siblings, and family."
@@ -569,17 +569,17 @@
             {
               "src": "./media/life/tech-sis-group.jpg",
               "alt": "Janine and fellow women in tech wearing Tech Sis on duty badges outdoors",
-              "pos": "center 20%"
+              "pos": "center 12%"
             },
             {
               "src": "./media/life/tech-sis-janine.jpg",
               "alt": "Janine smiling in a leather jacket wearing a Tech Sis on duty badge",
-              "pos": "center 18%"
+              "pos": "center 6%"
             },
             {
               "src": "./media/life/tech-sis-friend.jpg",
               "alt": "Fellow community member smiling in a Tech Sis on duty badge",
-              "pos": "center 18%"
+              "pos": "center 12%"
             }
           ],
           "caption": "Tech Sis on duty · Community moments."
