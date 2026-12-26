@@ -5,7 +5,7 @@ import { PageTurn } from './page-turn.js';
    Accessible dialog, clickable TOC, URL hash deep links, keyboard & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json';
+const DATA_URL = './data/library.json?v=paper-turn-1';
 
 function escapeHtml(str = '') {
   return String(str)
@@ -316,7 +316,7 @@ class LibraryReader {
 
     this.modal.hidden = false;
     requestAnimationFrame(() => {
-      this.modal.classList.add('is-open');
+      if (this.activeBook) this.modal.classList.add('is-open');
     });
     document.body.classList.add('modal-open');
     document.querySelectorAll('body > header, body > main, body > footer').forEach(el => { el.inert = true; });
