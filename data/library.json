@@ -36,6 +36,59 @@
           "note": "Private repository in active development — not yet publicly deployed."
         },
         {
+          "id": "ramalama-local-ai",
+          "type": "project",
+          "title": "RamaLama — Local AI Inference & Performance Benchmarking",
+          "description": "Independent evaluation of private, offline LLM inference on CPU-only hardware using RamaLama 0.26.0 and rootless Podman 4.9.3 in an Ubuntu 24.04.5 LTS VM (4 vCPUs, 7.8 GiB RAM).",
+          "highlights": [
+            {
+              "label": "Transports",
+              "text": "Verified GGUF runs via Hugging Face (Q2_K, 461 MB) and daemonless Ollama Registry (608 MB); historical OCI granite-7b returned HTTP 401."
+            },
+            {
+              "label": "Benchmarks",
+              "text": "ollama://tinyllama hit 39.91 t/s prefill, 12.49 t/s generation (54.48 s avg); HF Q2_K hit 35.24 / 13.61 t/s."
+            },
+            {
+              "label": "Compatibility",
+              "text": "Solved Ubuntu PEP 668 via rootless pipx, 0.18 -> 0.26 shortname drift via explicit URIs, and stdin hangs via < /dev/null."
+            },
+            {
+              "label": "Lessons",
+              "text": "8 GB RAM limits 7B/8B models, container cold-start adds latency, and 2-bit Q2_K hurts 1.1B factual coherence."
+            }
+          ],
+          "status": "Completed independent evaluation · MIT licensed",
+          "tags": [
+            "RamaLama",
+            "Podman",
+            "Linux",
+            "Hugging Face",
+            "GGUF",
+            "Local AI",
+            "LLM Inference",
+            "Benchmarking"
+          ],
+          "visual": {
+            "src": "./media/work/ramalama-benchmark.png",
+            "alt": "Authentic Ubuntu 24.04.5 LTS terminal screenshot showing RamaLama 0.26.0 and rootless Podman benchmark results for ollama://tinyllama (39.91 t/s prefill, 12.49 t/s generation, 54.48 s average latency)",
+            "secondarySrc": "./media/work/ramalama-runtime-models.png",
+            "secondaryAlt": "Authentic post-reboot Ubuntu 24.04.5 LTS terminal screenshot showing RamaLama 0.26.0, rootless Podman 4.9.3, and cached Ollama and Hugging Face TinyLlama models",
+            "caption": "Verified rootless Podman benchmarks and post-reboot model persistence on Ubuntu 24.04.5 LTS (AMD Ryzen 7 PRO 4750U, 4 vCPUs, 7.8 GiB RAM).",
+            "fit": "contain"
+          },
+          "links": [
+            {
+              "label": "Read Case Study",
+              "url": "https://github.com/Uxer-Janine/ramalama-project-2026/blob/main/docs/portfolio-case-study.md"
+            },
+            {
+              "label": "View on GitHub",
+              "url": "https://github.com/Uxer-Janine/ramalama-project-2026"
+            }
+          ]
+        },
+        {
           "id": "gaia-agent",
           "type": "project",
           "title": "GAIA Research Agent",
