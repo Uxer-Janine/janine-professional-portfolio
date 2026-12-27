@@ -7,7 +7,7 @@ import { EditionTurnNavigator } from './edition-turn.js';
    Work <-> About page-turn transitions, clickable TOC, deep links & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json?v=paper-turn-3';
+const DATA_URL = './data/library.json?v=paper-turn-4';
 const BOOK_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const BOOK_CLOSE_EASE = 'cubic-bezier(0.28, 0.08, 0.22, 1)';
 const BOOK_OPEN_DURATION = 440;
@@ -42,6 +42,22 @@ function createBookCoverButton(book) {
   return btn;
 }
 
+function renderZoomableImage(src, alt, caption = '', styleAttr = '') {
+  return `
+    <button
+      type="button"
+      class="visual-zoom-trigger"
+      data-zoom-src="${escapeHtml(src)}"
+      data-zoom-alt="${escapeHtml(alt)}"
+      data-zoom-caption="${escapeHtml(caption)}"
+      aria-label="Inspect larger image: ${escapeHtml(alt)}"
+    >
+      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${styleAttr} loading="eager" decoding="async">
+      <span class="zoom-badge" aria-hidden="true">Zoom ⤢</span>
+    </button>
+  `;
+}
+
 function renderVisual(visual, extraClass = '') {
   if (!visual) return '';
 
@@ -49,7 +65,7 @@ function renderVisual(visual, extraClass = '') {
     const tiles = visual.collage
       .map((item) => {
         const pos = item.pos ? ` style="object-position: ${escapeHtml(item.pos)};"` : '';
-        return `<div class="collage-tile"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${pos} loading="eager" decoding="async"></div>`;
+        return `<div class="collage-tile">${renderZoomableImage(item.src, item.alt, visual.caption || item.alt, pos)}</div>`;
       })
       .join('');
     return `
@@ -67,8 +83,8 @@ function renderVisual(visual, extraClass = '') {
     return `
       <figure>
         <div class="visual-frame visual-dual-stack ${fitClass}">
-          <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="eager" decoding="async">
-          <img src="${escapeHtml(visual.secondarySrc)}" alt="${escapeHtml(visual.secondaryAlt || visual.alt)}" loading="eager" decoding="async">
+          ${renderZoomableImage(visual.src, visual.alt, visual.caption || visual.alt)}
+          ${renderZoomableImage(visual.secondarySrc, visual.secondaryAlt || visual.alt, visual.caption || visual.secondaryAlt || visual.alt)}
         </div>
         ${visual.caption ? `<figcaption class="visual-caption">${escapeHtml(visual.caption)}</figcaption>` : ''}
       </figure>
@@ -78,7 +94,7 @@ function renderVisual(visual, extraClass = '') {
   return `
     <figure>
       <div class="visual-frame ${fitClass}">
-        <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="eager" decoding="async">
+        ${renderZoomableImage(visual.src, visual.alt, visual.caption || visual.alt)}
       </div>
       ${visual.caption ? `<figcaption class="visual-caption">${escapeHtml(visual.caption)}</figcaption>` : ''}
     </figure>
@@ -250,8 +266,148 @@ class LibraryReader {
     this.dotsEl = document.getElementById('page-dots');
     this.liveEl = document.getElementById('book-live-region');
 
+    this.lightboxItems = [];
+    this.lightboxIndex = 0;
+    this.lightboxScale = 1;
+    this.lightboxTrigger = null;
+    this.initLightbox();
+
     this.setBooks(books);
     this.bindEvents();
+  }
+
+  initLightbox() {
+    const existing = document.getElementById('book-image-lightbox');
+    if (existing) existing.remove();
+
+    const lb = document.createElement('div');
+    lb.id = 'book-image-lightbox';
+    lb.className = 'image-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Zoomed image viewer');
+    lb.hidden = true;
+    lb.innerHTML = `
+      <div class="lightbox-backdrop" aria-hidden="true"></div>
+      <div class="lightbox-panel">
+        <div class="lightbox-toolbar">
+          <span class="lightbox-counter" id="lightbox-counter"></span>
+          <div class="lightbox-actions">
+            <button type="button" class="lightbox-btn" id="lightbox-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" class="lightbox-btn lightbox-zoom-level" id="lightbox-zoom-reset" aria-label="Reset zoom to fit">Fit</button>
+            <button type="button" class="lightbox-btn" id="lightbox-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="lightbox-btn lightbox-close-btn" id="lightbox-close-btn" aria-label="Close zoomed image">Close ×</button>
+          </div>
+        </div>
+        <div class="lightbox-stage" id="lightbox-stage">
+          <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" aria-label="Previous image">←</button>
+          <div class="lightbox-scroll-frame" id="lightbox-scroll-frame">
+            <img class="lightbox-img" id="lightbox-img" alt="">
+          </div>
+          <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" aria-label="Next image">→</button>
+        </div>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    `;
+    this.modal.append(lb);
+
+    this.lightbox = lb;
+    this.lightboxBackdrop = lb.querySelector('.lightbox-backdrop');
+    this.lightboxImg = lb.querySelector('#lightbox-img');
+    this.lightboxScrollFrame = lb.querySelector('#lightbox-scroll-frame');
+    this.lightboxCaption = lb.querySelector('#lightbox-caption');
+    this.lightboxCounter = lb.querySelector('#lightbox-counter');
+    this.lightboxZoomReset = lb.querySelector('#lightbox-zoom-reset');
+    this.lightboxZoomIn = lb.querySelector('#lightbox-zoom-in');
+    this.lightboxZoomOut = lb.querySelector('#lightbox-zoom-out');
+    this.lightboxPrev = lb.querySelector('#lightbox-prev-btn');
+    this.lightboxNext = lb.querySelector('#lightbox-next-btn');
+    this.lightboxClose = lb.querySelector('#lightbox-close-btn');
+
+    this.lightboxBackdrop.addEventListener('click', () => this.closeLightbox());
+    this.lightboxClose.addEventListener('click', () => this.closeLightbox());
+    this.lightboxZoomIn.addEventListener('click', () => this.setLightboxZoom(this.lightboxScale + 0.5));
+    this.lightboxZoomOut.addEventListener('click', () => this.setLightboxZoom(this.lightboxScale - 0.5));
+    this.lightboxZoomReset.addEventListener('click', () => this.setLightboxZoom(1));
+    this.lightboxPrev.addEventListener('click', () => this.showLightboxItem(this.lightboxIndex - 1));
+    this.lightboxNext.addEventListener('click', () => this.showLightboxItem(this.lightboxIndex + 1));
+
+    this.lightboxImg.addEventListener('click', () => {
+      this.setLightboxZoom(this.lightboxScale > 1 ? 1 : 2);
+    });
+  }
+
+  isLightboxOpen() {
+    return Boolean(this.lightbox && !this.lightbox.hidden);
+  }
+
+  openLightboxFromTrigger(trigger) {
+    const allTriggers = [...this.viewport.querySelectorAll('.spread .visual-zoom-trigger')];
+    const items = allTriggers.map((btn) => ({
+      src: btn.dataset.zoomSrc,
+      alt: btn.dataset.zoomAlt || '',
+      caption: btn.dataset.zoomCaption || ''
+    }));
+    if (!items.length) return;
+
+    const startIdx = Math.max(0, allTriggers.indexOf(trigger));
+    this.lightboxItems = items;
+    this.lightboxTrigger = trigger;
+    this.lightbox.hidden = false;
+    this.showLightboxItem(startIdx);
+    requestAnimationFrame(() => {
+      if (!this.lightbox.hidden) this.lightbox.classList.add('is-open');
+    });
+    this.lightboxClose.focus({ preventScroll: true });
+  }
+
+  showLightboxItem(idx) {
+    const total = this.lightboxItems.length;
+    if (!total) return;
+    this.lightboxIndex = (idx + total) % total;
+    const item = this.lightboxItems[this.lightboxIndex];
+
+    this.lightboxImg.src = item.src;
+    this.lightboxImg.alt = item.alt;
+    this.lightboxCaption.textContent = item.caption || item.alt;
+    this.lightboxCounter.textContent = total > 1 ? `Image ${this.lightboxIndex + 1} of ${total}` : 'Image preview';
+    this.lightboxPrev.hidden = total <= 1;
+    this.lightboxNext.hidden = total <= 1;
+    this.setLightboxZoom(1);
+  }
+
+  setLightboxZoom(scale) {
+    const clamped = Math.max(1, Math.min(3, Math.round(scale * 2) / 2));
+    this.lightboxScale = clamped;
+    const isZoomed = clamped > 1;
+    this.lightboxImg.classList.toggle('is-zoomed', isZoomed);
+    this.lightboxScrollFrame.classList.toggle('is-zoomed', isZoomed);
+    if (isZoomed) {
+      this.lightboxImg.style.width = `${Math.round(clamped * 100)}%`;
+      this.lightboxImg.style.maxWidth = 'none';
+      this.lightboxImg.style.maxHeight = 'none';
+      this.lightboxZoomReset.textContent = `${Math.round(clamped * 100)}%`;
+    } else {
+      this.lightboxImg.style.width = '';
+      this.lightboxImg.style.maxWidth = '';
+      this.lightboxImg.style.maxHeight = '';
+      this.lightboxZoomReset.textContent = 'Fit';
+      this.lightboxScrollFrame.scrollTop = 0;
+      this.lightboxScrollFrame.scrollLeft = 0;
+    }
+    this.lightboxZoomOut.disabled = clamped <= 1;
+    this.lightboxZoomIn.disabled = clamped >= 3;
+  }
+
+  closeLightbox(restoreFocus = true) {
+    if (!this.isLightboxOpen()) return;
+    this.lightbox.classList.remove('is-open');
+    this.lightbox.hidden = true;
+    this.setLightboxZoom(1);
+    if (restoreFocus && this.lightboxTrigger && this.lightboxTrigger.isConnected) {
+      this.lightboxTrigger.focus({ preventScroll: true });
+    }
+    this.lightboxTrigger = null;
   }
 
   setBooks(books) {
@@ -309,8 +465,36 @@ class LibraryReader {
       this.tocBtn.setAttribute('aria-expanded', String(isHidden));
     });
 
+    this.viewport.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.visual-zoom-trigger');
+      if (!trigger || !this.viewport.contains(trigger) || trigger.closest('.turn-stage')) return;
+      this.openLightboxFromTrigger(trigger);
+    });
+
     document.addEventListener('keydown', (e) => {
       if (!this.activeBook) return;
+      if (this.isLightboxOpen()) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          this.closeLightbox(true);
+        } else if (e.key === 'ArrowRight' && this.lightboxItems.length > 1) {
+          e.preventDefault();
+          this.showLightboxItem(this.lightboxIndex + 1);
+        } else if (e.key === 'ArrowLeft' && this.lightboxItems.length > 1) {
+          e.preventDefault();
+          this.showLightboxItem(this.lightboxIndex - 1);
+        } else if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          this.setLightboxZoom(this.lightboxScale + 0.5);
+        } else if (e.key === '-') {
+          e.preventDefault();
+          this.setLightboxZoom(this.lightboxScale - 0.5);
+        } else if (e.key === '0') {
+          e.preventDefault();
+          this.setLightboxZoom(1);
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         this.close();
@@ -476,6 +660,7 @@ class LibraryReader {
     const returnTrigger = this.triggerEl;
     const scrollYToRestore = this.savedScrollY;
 
+    this.closeLightbox(false);
     this.pageTurn.cancel();
     this.cancelShellMotion();
     this.activeBook = null;
@@ -592,6 +777,7 @@ class LibraryReader {
 
   goTo(newIndex, direction = 'next') {
     if (!this.activeBook) return;
+    this.closeLightbox(false);
     const clamped = Math.max(0, Math.min(newIndex, this.activeBook.pages.length - 1));
     if (clamped === this.pageIndex && this.viewport.innerHTML) return;
     this.pageIndex = clamped;
