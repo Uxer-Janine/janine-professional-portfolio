@@ -812,14 +812,16 @@ main {
 }
 
 .visual-frame img {
-  width: 100%;
-  max-height: 350px;
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  margin: 0 auto;
   border-radius: 8px;
   object-fit: contain;
   background: var(--paper-white);
 }
 
-/* Clickable / Zoomable Visual Trigger */
+/* Clickable / Zoomable Visual Trigger (zero fractional transform blur on hover) */
 .visual-zoom-trigger {
   position: relative;
   display: block;
@@ -829,11 +831,11 @@ main {
   overflow: hidden;
   cursor: zoom-in;
   text-align: left;
-  transition: transform 0.24s var(--ease-editorial);
+  transition: box-shadow 0.22s var(--ease-editorial);
 }
 
 .visual-zoom-trigger:hover {
-  transform: scale(1.012);
+  box-shadow: 0 0 0 2px rgba(143, 23, 72, 0.28);
 }
 
 .visual-collage .collage-tile .visual-zoom-trigger {
@@ -1101,7 +1103,7 @@ main {
 }
 
 .visual-dual-stack img {
-  max-height: 180px;
+  max-height: 205px;
 }
 
 /* Magazine Editorial Photo Collage (balanced framing so every face fits cleanly) */

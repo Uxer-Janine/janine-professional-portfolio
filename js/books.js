@@ -7,7 +7,7 @@ import { EditionTurnNavigator } from './edition-turn.js';
    Work <-> About page-turn transitions, clickable TOC, deep links & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json?v=paper-turn-4';
+const DATA_URL = './data/library.json?v=paper-turn-5';
 const BOOK_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const BOOK_CLOSE_EASE = 'cubic-bezier(0.28, 0.08, 0.22, 1)';
 const BOOK_OPEN_DURATION = 440;
@@ -268,7 +268,7 @@ class LibraryReader {
 
     this.lightboxItems = [];
     this.lightboxIndex = 0;
-    this.lightboxScale = 1;
+    this.lightboxMode = 'fit'; // 'fit' or numeric native-pixel zoom factor (1, 1.5, 2)
     this.lightboxTrigger = null;
     this.initLightbox();
 
@@ -326,15 +326,49 @@ class LibraryReader {
 
     this.lightboxBackdrop.addEventListener('click', () => this.closeLightbox());
     this.lightboxClose.addEventListener('click', () => this.closeLightbox());
-    this.lightboxZoomIn.addEventListener('click', () => this.setLightboxZoom(this.lightboxScale + 0.5));
-    this.lightboxZoomOut.addEventListener('click', () => this.setLightboxZoom(this.lightboxScale - 0.5));
-    this.lightboxZoomReset.addEventListener('click', () => this.setLightboxZoom(1));
+    this.lightboxZoomIn.addEventListener('click', () => this.stepLightboxZoom(1));
+    this.lightboxZoomOut.addEventListener('click', () => this.stepLightboxZoom(-1));
+    this.lightboxZoomReset.addEventListener('click', () => this.applyLightboxZoom('fit'));
     this.lightboxPrev.addEventListener('click', () => this.showLightboxItem(this.lightboxIndex - 1));
     this.lightboxNext.addEventListener('click', () => this.showLightboxItem(this.lightboxIndex + 1));
 
-    this.lightboxImg.addEventListener('click', () => {
-      this.setLightboxZoom(this.lightboxScale > 1 ? 1 : 2);
+    this.lightboxImg.addEventListener('load', () => {
+      if (this.isLightboxOpen()) this.applyLightboxZoom(this.lightboxMode);
     });
+
+    this.lightboxImg.addEventListener('click', () => {
+      if (this.lightboxMode === 'fit') {
+        const { isDownscaled } = this.getLightboxMetrics();
+        this.applyLightboxZoom(isDownscaled ? 1 : 1.5);
+      } else {
+        this.applyLightboxZoom('fit');
+      }
+    });
+  }
+
+  getLightboxMetrics() {
+    const img = this.lightboxImg;
+    const isSvg = /\.svg(\?|$)/i.test(img.getAttribute('src') || '');
+    const natW = isSvg ? Math.max(img.naturalWidth || 1200, 1200) : (img.naturalWidth || 0);
+    const natH = isSvg ? Math.max(img.naturalHeight || 760, 760) : (img.naturalHeight || 0);
+    const frameW = Math.max(280, this.lightboxScrollFrame.clientWidth - 20);
+    const frameH = Math.max(240, Math.round(window.innerHeight * 0.73));
+    const isDownscaled = natW > frameW || natH > frameH;
+    return { isSvg, natW, natH, frameW, frameH, isDownscaled };
+  }
+
+  getZoomSteps() {
+    const { isSvg, isDownscaled } = this.getLightboxMetrics();
+    if (isSvg) return ['fit', 1, 1.5, 2, 2.5];
+    // Preserve native image quality: step to exact 1:1 native pixels first, cap raster zoom at 200% native
+    return isDownscaled ? ['fit', 1, 1.5, 2] : ['fit', 1.5, 2];
+  }
+
+  stepLightboxZoom(delta) {
+    const steps = this.getZoomSteps();
+    const currentIdx = Math.max(0, steps.indexOf(this.lightboxMode));
+    const nextIdx = Math.max(0, Math.min(steps.length - 1, currentIdx + delta));
+    this.applyLightboxZoom(steps[nextIdx]);
   }
 
   isLightboxOpen() {
@@ -367,43 +401,53 @@ class LibraryReader {
     this.lightboxIndex = (idx + total) % total;
     const item = this.lightboxItems[this.lightboxIndex];
 
+    this.lightboxMode = 'fit';
     this.lightboxImg.src = item.src;
     this.lightboxImg.alt = item.alt;
     this.lightboxCaption.textContent = item.caption || item.alt;
     this.lightboxCounter.textContent = total > 1 ? `Image ${this.lightboxIndex + 1} of ${total}` : 'Image preview';
     this.lightboxPrev.hidden = total <= 1;
     this.lightboxNext.hidden = total <= 1;
-    this.setLightboxZoom(1);
+    this.applyLightboxZoom('fit');
   }
 
-  setLightboxZoom(scale) {
-    const clamped = Math.max(1, Math.min(3, Math.round(scale * 2) / 2));
-    this.lightboxScale = clamped;
-    const isZoomed = clamped > 1;
+  applyLightboxZoom(mode) {
+    const steps = this.getZoomSteps();
+    const targetMode = steps.includes(mode) ? mode : 'fit';
+    this.lightboxMode = targetMode;
+
+    const { isSvg, natW, natH } = this.getLightboxMetrics();
+    const isZoomed = targetMode !== 'fit';
+
     this.lightboxImg.classList.toggle('is-zoomed', isZoomed);
     this.lightboxScrollFrame.classList.toggle('is-zoomed', isZoomed);
-    if (isZoomed) {
-      this.lightboxImg.style.width = `${Math.round(clamped * 100)}%`;
+
+    if (isZoomed && natW > 0) {
+      const pixelW = Math.round(natW * targetMode);
+      this.lightboxImg.style.width = `${pixelW}px`;
       this.lightboxImg.style.maxWidth = 'none';
       this.lightboxImg.style.maxHeight = 'none';
-      this.lightboxZoomReset.textContent = `${Math.round(clamped * 100)}%`;
+      this.lightboxZoomReset.textContent = targetMode === 1 ? '100%' : `${Math.round(targetMode * 100)}%`;
     } else {
+      // Fit mode: never upscale raster images beyond their crisp 1:1 native dimensions
       this.lightboxImg.style.width = '';
-      this.lightboxImg.style.maxWidth = '';
-      this.lightboxImg.style.maxHeight = '';
+      this.lightboxImg.style.maxWidth = (!isSvg && natW > 0) ? `min(100%, ${natW}px)` : '100%';
+      this.lightboxImg.style.maxHeight = (!isSvg && natH > 0) ? `min(73vh, ${natH}px)` : '73vh';
       this.lightboxZoomReset.textContent = 'Fit';
       this.lightboxScrollFrame.scrollTop = 0;
       this.lightboxScrollFrame.scrollLeft = 0;
     }
-    this.lightboxZoomOut.disabled = clamped <= 1;
-    this.lightboxZoomIn.disabled = clamped >= 3;
+
+    const idx = steps.indexOf(targetMode);
+    this.lightboxZoomOut.disabled = idx <= 0;
+    this.lightboxZoomIn.disabled = idx >= steps.length - 1;
   }
 
   closeLightbox(restoreFocus = true) {
     if (!this.isLightboxOpen()) return;
     this.lightbox.classList.remove('is-open');
     this.lightbox.hidden = true;
-    this.setLightboxZoom(1);
+    this.applyLightboxZoom('fit');
     if (restoreFocus && this.lightboxTrigger && this.lightboxTrigger.isConnected) {
       this.lightboxTrigger.focus({ preventScroll: true });
     }
@@ -485,13 +529,13 @@ class LibraryReader {
           this.showLightboxItem(this.lightboxIndex - 1);
         } else if (e.key === '+' || e.key === '=') {
           e.preventDefault();
-          this.setLightboxZoom(this.lightboxScale + 0.5);
+          this.stepLightboxZoom(1);
         } else if (e.key === '-') {
           e.preventDefault();
-          this.setLightboxZoom(this.lightboxScale - 0.5);
+          this.stepLightboxZoom(-1);
         } else if (e.key === '0') {
           e.preventDefault();
-          this.setLightboxZoom(1);
+          this.applyLightboxZoom('fit');
         }
         return;
       }
