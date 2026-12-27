@@ -7,7 +7,7 @@
   <meta name="description" content="Janine Makorre — Designing with people. Building with data. Personal library of work across Data & AI, Service & Product Design, Open Source, and Tech for Advocacy.">
   <link rel="canonical" href="https://janinerobi.github.io/janine-professional-portfolio/">
 
-  <!-- Progressive Enhancement Flag (enables enhanced book motion while preserving full semantic HTML without JS) -->
+  <!-- Progressive Enhancement Flag (book interactions enhance the semantic HTML below) -->
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Open Graph -->
@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./css/styles.css?v=editorial-index-7">
+  <link rel="stylesheet" href="./css/styles.css?v=featured-ai-8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,7 +46,7 @@
   </header>
 
   <main id="main">
-    <section class="work-intro" aria-labelledby="work-heading">
+    <section class="work-intro work-intro-compact" aria-labelledby="work-heading">
       <div class="container">
         <div class="work-intro-inner">
           <h1 class="work-headline" id="work-heading">
@@ -58,323 +58,215 @@
       </div>
     </section>
 
-    <section class="library-section" aria-labelledby="shelf-heading">
+    <section class="library-section library-section-compact" aria-labelledby="shelf-heading">
       <div class="container">
-        <div class="shelf-header">
-          <h2 class="sr-only" id="shelf-heading">Selected Work Library</h2>
-          <p class="shelf-cue js-only-cue">Select a book to browse — use Contents or arrow keys inside to jump straight to any project.</p>
-          <noscript>
-            <p class="shelf-cue">Interactive book page-turning uses JavaScript. Open the Project index below to browse every project summary, verified stack, and direct link.</p>
-          </noscript>
-        </div>
+        <h2 class="sr-only" id="shelf-heading">Selected Work Library</h2>
+        <noscript>
+          <p class="shelf-cue noscript-note">Interactive book page-turning uses JavaScript. All projects, descriptions, and direct links remain accessible below via the featured list and each book's expandable project list.</p>
+        </noscript>
 
-        <!-- Original Balanced Four-Book Shelf (pre-rendered semantically in HTML, hydrated in place by JS) -->
-        <div class="book-shelf" id="work-book-shelf">
-          <button type="button" class="book-cover" data-theme="navy" data-book-id="data-ai" aria-haspopup="dialog" aria-label="Open Data & AI book (6 pages)">
-            <span class="book-number">01</span>
-            <span class="book-title">Data &amp; AI</span>
-            <span class="book-open-hint" aria-hidden="true">Open book →</span>
-          </button>
-
-          <button type="button" class="book-cover" data-theme="burgundy" data-book-id="service-product-design" aria-haspopup="dialog" aria-label="Open Service & Product Design book (4 pages)">
-            <span class="book-number">02</span>
-            <span class="book-title">Service &amp; Product Design</span>
-            <span class="book-open-hint" aria-hidden="true">Open book →</span>
-          </button>
-
-          <button type="button" class="book-cover" data-theme="blush" data-book-id="open-source" aria-haspopup="dialog" aria-label="Open Open Source book (4 pages)">
-            <span class="book-number">03</span>
-            <span class="book-title">Open Source</span>
-            <span class="book-open-hint" aria-hidden="true">Open book →</span>
-          </button>
-
-          <button type="button" class="book-cover" data-theme="peach" data-book-id="tech-human-rights" aria-haspopup="dialog" aria-label="Open Tech for Advocacy book (5 pages)">
-            <span class="book-number">04</span>
-            <span class="book-title">Tech for Advocacy</span>
-            <span class="book-open-hint" aria-hidden="true">Open book →</span>
-          </button>
-        </div>
-
-        <!-- Discreet Optional Project Index (collapsed by default; native HTML <details> works with zero JS and exposes full semantic catalog to parsers) -->
-        <details class="library-index-disclosure" id="project-index-disclosure">
-          <summary class="library-index-summary">
-            <span>Project index</span>
-            <span class="library-index-chevron" aria-hidden="true">▾</span>
-          </summary>
-
-          <div class="library-index-panel">
-            <div class="library-index-grid">
-              <!-- 01 · Data & AI -->
-              <section class="index-group" aria-labelledby="index-data-ai">
-                <h3 class="index-group-title" id="index-data-ai">
-                  <span class="index-group-num">01</span> Data &amp; AI
-                </h3>
-                <ul class="index-list">
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="data-ai" data-page-id="civic-guide">Civic Guide</button>
-                      </h4>
-                      <span class="index-item-status">Private repo · Phases 1–3 complete</span>
-                    </div>
-                    <p class="index-item-summary">Evaluation-first AI engineering for Kenyan public services (National ID, Passport, Birth Certificate): 214 verified claims across 32 .go.ke sources, SHA-256 frozen 60-question benchmark (v0.2.0-frozen), and 180-run standalone baseline (50.7% mean, 20.3% factual accuracy vs. 99.7% clarity, 81.7% CF rate; blind human calibration pending). RAG/MCP and Kiswahili/voice planned.</p>
-                    <p class="index-item-stack">LLM Evaluation · Python · Hugging Face · Knowledge Base · Responsible AI</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="data-ai" data-page-id="ramalama-local-ai">RamaLama — Local AI Inference &amp; Benchmarking</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/ramalama-project-2026/blob/main/docs/portfolio-case-study.md" target="_blank" rel="noopener noreferrer">Case Study ↗</a>
-                        <a href="https://github.com/janinerobi/ramalama-project-2026" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Containerized, cloud-free LLM inference on Ubuntu 24.04.5 LTS (4 vCPUs, 7.8 GiB RAM) with RamaLama 0.26.0 and rootless Podman 4.9.3; ollama://tinyllama benchmarked at 39.91 t/s prefill, 12.49 t/s generation, and 54.48 s mean latency.</p>
-                    <p class="index-item-stack">RamaLama · Podman · Linux · Hugging Face · Local AI · Benchmarking</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="data-ai" data-page-id="gaia-agent">GAIA Research Agent</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/huggingface-gaia-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        <a href="https://huggingface.co/spaces/Makorre1/huggingface-gaia-agent" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Local-first Python 3.11 tool-using agent backed by a SHA-256-verified Qwen model via llama.cpp (web, files, local audio): 41 local tests and 3/3 synthetic tool checks passed; 20 GAIA tasks attempted (7 answers, 10 abstentions, 3 invalid; no official score claimed).</p>
-                    <p class="index-item-stack">AI Agents · Python · llama.cpp · Qwen · Evaluation</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="data-ai" data-page-id="renewable-energy">Kenya Renewable Energy Forecasting</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/Renewable-Energy-Forecasting" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Collaborative SARIMAX seasonal time-series forecasting on Kenya's national electricity generation dataset to inform cleaner energy planning.</p>
-                    <p class="index-item-stack">Time-Series Forecasting · SARIMAX · Clean Energy · Python</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="data-ai" data-page-id="flightrisk">FlightRisk</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/FlightRisk-Aviation-Accident-Analysis" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Exploratory safety analysis of multi-decade aviation accident records examining how aircraft make and operating conditions relate to injury severity.</p>
-                    <p class="index-item-stack">Data Analysis · Safety Records · Python · Visualization</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="data-ai" data-page-id="financial-guardian">Financial Guardian AI</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/Financial-Guardian-AI-Unmasking-Hidden-Debt-Webs." target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Group machine learning risk modeling on synthetic mobile-lending records identifying overlapping active loans and repayment ratios linked to default risk.</p>
-                    <p class="index-item-stack">Risk Modeling · Machine Learning · Python · Synthetic Data</p>
-                  </li>
-                </ul>
-              </section>
-
-              <!-- 02 · Service & Product Design -->
-              <section class="index-group" aria-labelledby="index-service-design">
-                <h3 class="index-group-title" id="index-service-design">
-                  <span class="index-group-num">02</span> Service &amp; Product Design
-                </h3>
-                <ul class="index-list">
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="service-product-design" data-page-id="kenya-connect">Kenya Connect</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://www.behance.net/gallery/258354567/Kenya-Connect-Redesign" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Redesigned money-transfer onboarding so senders see clear, upfront fees before committing to pay.</p>
-                    <p class="index-item-stack">Service Design · Remittance · Onboarding</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="service-product-design" data-page-id="maziwalink">MaziwaLink</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://www.behance.net/gallery/258412591/MaziwaLink" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Payment tracker helping dairy farmers follow every litre from delivery to payout received.</p>
-                    <p class="index-item-stack">Service Design · AgriTech · Payment Visibility</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="service-product-design" data-page-id="trendsphere-boost">Trendsphere Boost</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://www.behance.net/gallery/258433681/Trendsphere-Boost" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Unified content ideas, scheduling, and engagement insights into a calm web and tablet creator workspace.</p>
-                    <p class="index-item-stack">Product Design · Creator Tools · Dashboard UI</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="service-product-design" data-page-id="cold-data-technologies">Cold Data Technologies</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://www.behance.net/gallery/258418597/Cold-Data-Technologies" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Unified student records, staff management, departments, and payroll into a single school administration dashboard.</p>
-                    <p class="index-item-stack">Product Design · School Admin · Dashboard UI</p>
-                  </li>
-                </ul>
-              </section>
-
-              <!-- 03 · Open Source -->
-              <section class="index-group" aria-labelledby="index-open-source">
-                <h3 class="index-group-title" id="index-open-source">
-                  <span class="index-group-num">03</span> Open Source
-                </h3>
-                <ul class="index-list">
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="open-source" data-page-id="wiki-education">Wiki Education Dashboard</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/WikiEducationFoundation/WikiEduDashboard/pull/7204" target="_blank" rel="noopener noreferrer">PR #7204 ↗</a>
-                        <a href="https://janinerobi.github.io/outreachy-2026-claim-verification/" target="_blank" rel="noopener noreferrer">Showcase ↗</a>
-                        <a href="https://www.behance.net/gallery/258413267/Wikipedia-Claim-source-verfification-UX" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Merged React contribution (PR #7204, Oct 2026) to Wikipedia's classroom platform alongside a proposed Evidence Lab citation-verification workspace.</p>
-                    <p class="index-item-stack">Wiki Education · React PR Merged · UX Proposal</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="open-source" data-page-id="wikipedia-verification">Wikipedia Verification Pilot &amp; Guide</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/claim-source-benchmark-pilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        <a href="https://medium.com/@janinemakorre/how-to-submit-your-outreachy-proposal-on-wikimedia-phabricator-a-step-by-step-guide-d90b8ca69d86" target="_blank" rel="noopener noreferrer">Guide ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Tested claim-to-source verification reliability in a pilot benchmark and wrote a Wikimedia Phabricator guide for new contributors.</p>
-                    <p class="index-item-stack">Wikimedia · Documentation · Community Guide</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="open-source" data-page-id="fedora-ocr">Fedora Multilingual OCR &amp; Docs</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/outreachy-docling-task" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        <a href="https://janinerobi.github.io/outreachy-portfolio/" target="_blank" rel="noopener noreferrer">Showcase ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Evaluated open-source OCR accuracy on Swahili and French documents (Docling) and authored Fedora and RamaLama setup guides.</p>
-                    <p class="index-item-stack">Fedora · Swahili &amp; French OCR · Technical Writing</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="open-source" data-page-id="oppia">Oppia Foundation</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://janinerobi.github.io/oppia-project-showcase/" target="_blank" rel="noopener noreferrer">Showcase ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Conducted primary-school usability sessions on laptops to simplify navigation and localize mathematics lessons into Swahili (2024–2025).</p>
-                    <p class="index-item-stack">Oppia · UX Research · Swahili Localization</p>
-                  </li>
-                </ul>
-              </section>
-
-              <!-- 04 · Tech for Advocacy -->
-              <section class="index-group" aria-labelledby="index-tech-advocacy">
-                <h3 class="index-group-title" id="index-tech-advocacy">
-                  <span class="index-group-num">04</span> Tech for Advocacy
-                </h3>
-                <ul class="index-list">
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="tech-human-rights" data-page-id="campus-shield">CampusShield</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://janinerobi.github.io/campus-shield/" target="_blank" rel="noopener noreferrer">Demo ↗</a>
-                        <a href="https://github.com/janinerobi/campus-shield" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Privacy-first proof-of-concept exploring how university students could report campus incidents safely using Tor without exposing identity.</p>
-                    <p class="index-item-stack">Tor · Privacy by Design · Digital Rights</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="tech-human-rights" data-page-id="sauti-salama">Sauti Salama</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://github.com/janinerobi/sauti-salama" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Researched documented online threats facing Kenyan journalists and designed a practical digital-safety toolkit concept assessing Tor protections.</p>
-                    <p class="index-item-stack">Digital Safety · Journalist Protection · Tor</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="tech-human-rights" data-page-id="kuria-girl-child">Kuria Girl Child Development Center</button>
-                      </h4>
-                      <div class="index-item-links">
-                        <a href="https://www.behance.net/gallery/258432907/Kuria-Girl-Child-Development-Center" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                      </div>
-                    </div>
-                    <p class="index-item-summary">Redesigned the center's website to share grassroots anti-FGM advocacy with dignity and connect partners supporting girls' education.</p>
-                    <p class="index-item-stack">Girls' Rights · Community Advocacy · Web Design</p>
-                  </li>
-
-                  <li class="index-item">
-                    <div class="index-item-head">
-                      <h4 class="index-item-title">
-                        <button type="button" class="project-open-trigger" data-book-id="tech-human-rights" data-page-id="childslife-kuria">ChildsLife Kenya &amp; Kuria Outreach</button>
-                      </h4>
-                      <span class="index-item-status">Confidential · Ongoing</span>
-                    </div>
-                    <p class="index-item-summary">Supporting outreach and reporting tools with ChildsLife Kenya alongside community sessions in Kuria advancing girls' education and bodily autonomy; sensitive records remain private.</p>
-                    <p class="index-item-stack">Girls' Rights · Community Sensitisation · Service Design</p>
-                  </li>
-                </ul>
-              </section>
+        <div class="work-library" id="work-book-shelf">
+          <!-- Featured Collection 01: Data & AI (immediately visible without opening the book) -->
+          <section class="featured-ai-band" aria-labelledby="collection-data-ai">
+            <div class="featured-ai-cover-wrap">
+              <button
+                type="button"
+                class="book-cover book-cover-featured-compact"
+                data-theme="navy"
+                data-book-id="data-ai"
+                aria-haspopup="dialog"
+                aria-label="Open Data & AI book (6 pages)"
+              >
+                <span class="book-number">01</span>
+                <span class="book-title">Data &amp; AI</span>
+                <span class="book-open-hint" aria-hidden="true">Open book →</span>
+              </button>
             </div>
+
+            <div class="featured-ai-list-wrap">
+              <div class="featured-ai-header">
+                <h2 class="featured-ai-heading" id="collection-data-ai">
+                  <span class="featured-ai-kicker">01 · Featured</span>
+                  <span>Data &amp; AI</span>
+                </h2>
+                <p class="shelf-cue js-only-cue">Open the book for visuals &amp; benchmarks, or visit a project directly.</p>
+              </div>
+
+              <ul class="featured-ai-grid" aria-label="Featured Data and AI projects">
+                <li class="featured-ai-item">
+                  <h3 class="featured-ai-title">
+                    <button type="button" class="featured-ai-link project-open-trigger" data-book-id="data-ai" data-page-id="civic-guide">Civic Guide <span aria-hidden="true">→</span></button>
+                  </h3>
+                  <p class="featured-ai-desc">AI-powered assistant for navigating Kenyan public services <span class="featured-ai-meta">(private repo, in development)</span>.</p>
+                </li>
+
+                <li class="featured-ai-item">
+                  <h3 class="featured-ai-title">
+                    <a class="featured-ai-link" href="https://github.com/janinerobi/ramalama-project-2026" target="_blank" rel="noopener noreferrer">RamaLama <span aria-hidden="true">↗</span></a>
+                  </h3>
+                  <p class="featured-ai-desc">Exploring local LLM inference and performance benchmarking (<a class="inline-sublink" href="https://github.com/janinerobi/ramalama-project-2026/blob/main/docs/portfolio-case-study.md" target="_blank" rel="noopener noreferrer">case study</a>).</p>
+                </li>
+
+                <li class="featured-ai-item">
+                  <h3 class="featured-ai-title">
+                    <a class="featured-ai-link" href="https://github.com/janinerobi/huggingface-gaia-agent" target="_blank" rel="noopener noreferrer">GAIA Research Agent <span aria-hidden="true">↗</span></a>
+                  </h3>
+                  <p class="featured-ai-desc">Local AI research agent evaluated against 20 GAIA tasks (<a class="inline-sublink" href="https://huggingface.co/spaces/Makorre1/huggingface-gaia-agent" target="_blank" rel="noopener noreferrer">HF Space</a>).</p>
+                </li>
+
+                <li class="featured-ai-item">
+                  <h3 class="featured-ai-title">
+                    <a class="featured-ai-link" href="https://github.com/janinerobi/Renewable-Energy-Forecasting" target="_blank" rel="noopener noreferrer">Kenya Renewable Energy Forecasting <span aria-hidden="true">↗</span></a>
+                  </h3>
+                  <p class="featured-ai-desc">Forecasting seasonal national electricity demand with SARIMAX.</p>
+                </li>
+
+                <li class="featured-ai-item">
+                  <h3 class="featured-ai-title">
+                    <a class="featured-ai-link" href="https://github.com/janinerobi/FlightRisk-Aviation-Accident-Analysis" target="_blank" rel="noopener noreferrer">FlightRisk <span aria-hidden="true">↗</span></a>
+                  </h3>
+                  <p class="featured-ai-desc">Analyzing historical aviation accident records and injury severity.</p>
+                </li>
+
+                <li class="featured-ai-item">
+                  <h3 class="featured-ai-title">
+                    <a class="featured-ai-link" href="https://github.com/janinerobi/Financial-Guardian-AI-Unmasking-Hidden-Debt-Webs." target="_blank" rel="noopener noreferrer">Financial Guardian AI <span aria-hidden="true">↗</span></a>
+                  </h3>
+                  <p class="featured-ai-desc">Modeling mobile-loan overlap and default risk on synthetic data.</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Remaining Three Books Preserved Underneath (each with a collapsed native <details> for full discoverability & no-JS access) -->
+          <div class="secondary-books-row" aria-label="Additional work collections">
+            <!-- Book 02: Service & Product Design -->
+            <section class="book-slot" aria-labelledby="collection-service-design">
+              <h2 class="sr-only" id="collection-service-design">02 Service &amp; Product Design</h2>
+              <button
+                type="button"
+                class="book-cover book-cover-secondary"
+                data-theme="burgundy"
+                data-book-id="service-product-design"
+                aria-haspopup="dialog"
+                aria-label="Open Service & Product Design book (4 pages)"
+              >
+                <span class="book-number">02</span>
+                <span class="book-title">Service &amp; Product Design</span>
+                <span class="book-open-hint" aria-hidden="true">Open book →</span>
+              </button>
+
+              <details class="book-contents-disclosure">
+                <summary class="book-contents-summary">
+                  <span>View projects</span>
+                  <span class="library-index-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <ul class="book-contents-list" aria-label="Service and Product Design projects">
+                  <li>
+                    <a href="https://www.behance.net/gallery/258354567/Kenya-Connect-Redesign" target="_blank" rel="noopener noreferrer">Kenya Connect ↗</a>
+                    <p>Redesigned money-transfer onboarding so senders see clear, upfront fees before committing to pay.</p>
+                  </li>
+                  <li>
+                    <a href="https://www.behance.net/gallery/258412591/MaziwaLink" target="_blank" rel="noopener noreferrer">MaziwaLink ↗</a>
+                    <p>Payment tracker helping dairy farmers follow every litre from delivery to money received.</p>
+                  </li>
+                  <li>
+                    <a href="https://www.behance.net/gallery/258433681/Trendsphere-Boost" target="_blank" rel="noopener noreferrer">Trendsphere Boost ↗</a>
+                    <p>Unified content ideas, scheduling, and performance insights into one calm creator workspace.</p>
+                  </li>
+                  <li>
+                    <a href="https://www.behance.net/gallery/258418597/Cold-Data-Technologies" target="_blank" rel="noopener noreferrer">Cold Data Technologies ↗</a>
+                    <p>Unified student records, staff management, departments, and payroll into a single school administration dashboard.</p>
+                  </li>
+                </ul>
+              </details>
+            </section>
+
+            <!-- Book 03: Open Source -->
+            <section class="book-slot" aria-labelledby="collection-open-source">
+              <h2 class="sr-only" id="collection-open-source">03 Open Source</h2>
+              <button
+                type="button"
+                class="book-cover book-cover-secondary"
+                data-theme="blush"
+                data-book-id="open-source"
+                aria-haspopup="dialog"
+                aria-label="Open Open Source book (4 pages)"
+              >
+                <span class="book-number">03</span>
+                <span class="book-title">Open Source</span>
+                <span class="book-open-hint" aria-hidden="true">Open book →</span>
+              </button>
+
+              <details class="book-contents-disclosure">
+                <summary class="book-contents-summary">
+                  <span>View projects</span>
+                  <span class="library-index-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <ul class="book-contents-list" aria-label="Open Source projects">
+                  <li>
+                    <a href="https://github.com/WikiEducationFoundation/WikiEduDashboard/pull/7204" target="_blank" rel="noopener noreferrer">Wiki Education Dashboard (PR #7204) ↗</a>
+                    <p>Merged code contribution to Wikipedia's classroom platform alongside a proposed Evidence Lab citation-verification workspace (<a class="inline-sublink" href="https://janinerobi.github.io/outreachy-2026-claim-verification/" target="_blank" rel="noopener noreferrer">Showcase</a> · <a class="inline-sublink" href="https://www.behance.net/gallery/258413267/Wikipedia-Claim-source-verfification-UX" target="_blank" rel="noopener noreferrer">Behance</a>).</p>
+                  </li>
+                  <li>
+                    <a href="https://github.com/janinerobi/claim-source-benchmark-pilot" target="_blank" rel="noopener noreferrer">Wikipedia Verification Pilot &amp; Guide ↗</a>
+                    <p>Tested claim-to-source reliability in a pilot and authored a <a class="inline-sublink" href="https://medium.com/@janinemakorre/how-to-submit-your-outreachy-proposal-on-wikimedia-phabricator-a-step-by-step-guide-d90b8ca69d86" target="_blank" rel="noopener noreferrer">Wikimedia Phabricator guide</a>.</p>
+                  </li>
+                  <li>
+                    <a href="https://github.com/janinerobi/outreachy-docling-task" target="_blank" rel="noopener noreferrer">Fedora Multilingual OCR &amp; Docs ↗</a>
+                    <p>Evaluated open-source OCR accuracy on Swahili and French documents and wrote contributor setup guides (<a class="inline-sublink" href="https://janinerobi.github.io/outreachy-portfolio/" target="_blank" rel="noopener noreferrer">Showcase</a>).</p>
+                  </li>
+                  <li>
+                    <a href="https://janinerobi.github.io/oppia-project-showcase/" target="_blank" rel="noopener noreferrer">Oppia Foundation ↗</a>
+                    <p>Conducted primary-school usability sessions on laptops to simplify navigation and localize math lessons into Swahili.</p>
+                  </li>
+                </ul>
+              </details>
+            </section>
+
+            <!-- Book 04: Tech for Advocacy -->
+            <section class="book-slot" aria-labelledby="collection-tech-advocacy">
+              <h2 class="sr-only" id="collection-tech-advocacy">04 Tech for Advocacy</h2>
+              <button
+                type="button"
+                class="book-cover book-cover-secondary"
+                data-theme="peach"
+                data-book-id="tech-human-rights"
+                aria-haspopup="dialog"
+                aria-label="Open Tech for Advocacy book (5 pages)"
+              >
+                <span class="book-number">04</span>
+                <span class="book-title">Tech for Advocacy</span>
+                <span class="book-open-hint" aria-hidden="true">Open book →</span>
+              </button>
+
+              <details class="book-contents-disclosure">
+                <summary class="book-contents-summary">
+                  <span>View projects</span>
+                  <span class="library-index-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <ul class="book-contents-list" aria-label="Tech for Advocacy projects">
+                  <li>
+                    <a href="https://janinerobi.github.io/campus-shield/" target="_blank" rel="noopener noreferrer">CampusShield ↗</a>
+                    <p>Experimental, privacy-first proof-of-concept exploring anonymous university incident reporting with Tor (<a class="inline-sublink" href="https://github.com/janinerobi/campus-shield" target="_blank" rel="noopener noreferrer">GitHub</a>).</p>
+                  </li>
+                  <li>
+                    <a href="https://github.com/janinerobi/sauti-salama" target="_blank" rel="noopener noreferrer">Sauti Salama ↗</a>
+                    <p>Researched documented online threats facing Kenyan journalists and designed a practical digital-safety toolkit concept.</p>
+                  </li>
+                  <li>
+                    <a href="https://www.behance.net/gallery/258432907/Kuria-Girl-Child-Development-Center" target="_blank" rel="noopener noreferrer">Kuria Girl Child Development Center ↗</a>
+                    <p>Website redesign sharing grassroots anti-FGM advocacy with dignity and connecting partners supporting girls' education.</p>
+                  </li>
+                  <li>
+                    <span class="book-contents-private-title">ChildsLife Kenya &amp; Kuria Outreach</span>
+                    <p>Supporting outreach and reporting tools alongside community sessions for girls' education (records kept confidential).</p>
+                  </li>
+                </ul>
+              </details>
+            </section>
           </div>
-        </details>
+        </div>
       </div>
     </section>
   </main>
@@ -431,6 +323,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./js/books.js?v=editorial-index-7"></script>
+  <script type="module" src="./js/books.js?v=featured-ai-8"></script>
 </body>
 </html>
