@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Janine Makorre</title>
   <meta name="description" content="About Janine Makorre — Service and Product Designer with a background in Telecommunication and Information Engineering and a growing specialization in Data Science and AI.">
+  <link rel="canonical" href="https://janinerobi.github.io/janine-professional-portfolio/about.html">
+
+  <!-- Progressive Enhancement Flag -->
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Janine Makorre">
   <meta property="og:title" content="About — Janine Makorre">
   <meta property="og:description" content="Designing with people. Building with data.">
+  <meta property="og:url" content="https://janinerobi.github.io/janine-professional-portfolio/about.html">
   <meta property="og:image" content="./media/images/solo.jpg">
 
   <!-- Favicon & Fonts -->
@@ -20,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./css/styles.css?v=paper-turn-5">
+  <link rel="stylesheet" href="./css/styles.css?v=featured-ai-8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -81,10 +86,50 @@
         </p>
 
         <div class="about-books-shelf" id="about-book-shelf">
-          <noscript>
-            <p class="shelf-cue">Find me via the direct links in the footer below.</p>
-          </noscript>
+          <button type="button" class="book-cover" data-theme="life-vivid" data-book-id="life-outside-work" aria-haspopup="dialog" aria-label="Open Life Outside Work book (6 pages)">
+            <span class="book-number">05</span>
+            <span class="book-title">Life Outside Work</span>
+            <span class="book-open-hint" aria-hidden="true">Open book →</span>
+          </button>
+
+          <button type="button" class="book-cover" data-theme="footprint-vivid" data-book-id="digital-footprint" aria-haspopup="dialog" aria-label="Open My Digital Footprint book (6 pages)">
+            <span class="book-number">06</span>
+            <span class="book-title">My Digital Footprint</span>
+            <span class="book-open-hint" aria-hidden="true">Open book →</span>
+          </button>
         </div>
+
+        <details class="library-index-disclosure" id="about-index-disclosure">
+          <summary class="library-index-summary">
+            <span>View contents</span>
+            <span class="library-index-chevron" aria-hidden="true">▾</span>
+          </summary>
+
+          <div class="library-index-panel">
+            <div class="library-index-grid">
+              <section class="index-group" aria-labelledby="index-life">
+                <h3 class="index-group-title" id="index-life">
+                  <span class="index-group-num">05</span> Life Outside Work
+                </h3>
+                <p class="index-item-summary">Spending time with family, golf, baking, dancing and celebrating, exploring new experiences, and showing up as a Tech Sis mentoring women and girls in technology.</p>
+              </section>
+
+              <section class="index-group" aria-labelledby="index-footprint">
+                <h3 class="index-group-title" id="index-footprint">
+                  <span class="index-group-num">06</span> My Digital Footprint
+                </h3>
+                <ul class="index-list">
+                  <li class="index-item"><div class="index-item-head"><span class="index-item-title">GitHub</span><div class="index-item-links"><a href="https://github.com/janinerobi?tab=repositories" target="_blank" rel="noopener noreferrer">@janinerobi ↗</a></div></div></li>
+                  <li class="index-item"><div class="index-item-head"><span class="index-item-title">Behance</span><div class="index-item-links"><a href="https://www.behance.net/janinemakorre" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div></div></li>
+                  <li class="index-item"><div class="index-item-head"><span class="index-item-title">Dribbble</span><div class="index-item-links"><a href="https://dribbble.com/Janine_Robi" target="_blank" rel="noopener noreferrer">Shots ↗</a></div></div></li>
+                  <li class="index-item"><div class="index-item-head"><span class="index-item-title">LinkedIn</span><div class="index-item-links"><a href="https://www.linkedin.com/in/janine-makorre-30a456179/" target="_blank" rel="noopener noreferrer">Profile ↗</a></div></div></li>
+                  <li class="index-item"><div class="index-item-head"><span class="index-item-title">Medium</span><div class="index-item-links"><a href="https://medium.com/@janinemakorre" target="_blank" rel="noopener noreferrer">@janinemakorre ↗</a></div></div></li>
+                  <li class="index-item"><div class="index-item-head"><span class="index-item-title">Email</span><div class="index-item-links"><a href="mailto:janinemakorre@gmail.com">janinemakorre@gmail.com</a></div></div></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -95,7 +140,7 @@
     <div class="book-dialog" role="dialog" aria-modal="true" aria-labelledby="book-dialog-title">
       <div class="book-topbar">
         <div class="book-topbar-left">
-          <h2 class="book-dialog-title" id="book-dialog-title">Book Title</h2>
+          <h2 class="book-dialog-title" id="book-dialog-title">Janine Makorre Library</h2>
         </div>
         <div class="book-topbar-actions">
           <button type="button" class="toc-toggle-btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="book-toc-drawer">
@@ -117,7 +162,7 @@
       <div class="book-controls">
         <button type="button" class="page-nav-btn" id="prev-page-btn">← Previous</button>
         <div class="page-progress">
-          <span class="page-counter" id="page-counter">Page 1 of 1</span>
+          <span class="page-counter" id="page-counter"></span>
           <div class="page-dots" id="page-dots" aria-label="Page navigation"></div>
         </div>
         <button type="button" class="page-nav-btn" id="next-page-btn">Next →</button>
@@ -141,6 +186,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./js/books.js?v=paper-turn-5"></script>
+  <script type="module" src="./js/books.js?v=featured-ai-8"></script></script>
 </body>
 </html>

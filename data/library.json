@@ -19,39 +19,59 @@
           "id": "civic-guide",
           "type": "project",
           "title": "Civic Guide",
-          "description": "An intelligent, multilingual assistant designed to make Kenyan public services easier to understand, navigate and access. Currently building its verified government guide and accuracy checks before launch.",
-          "status": "In development · Private repository",
+          "description": "Evaluation-first AI engineering project for Kenyan public services (National ID, Passport, Birth Certificate), built to prevent civic hallucinations before deployment.",
+          "highlights": [
+            {
+              "label": "Completed (Phases 1–3)",
+              "text": "Verified knowledge base (214 traceable claims across 32 .go.ke sources; 92.5% directly verified), SHA-256 frozen 60-question benchmark (v0.2.0-frozen), and 180-run standalone baseline."
+            },
+            {
+              "label": "Architecture & stack",
+              "text": "Python evaluation pipeline (Hugging Face Inference Providers, Qwen4-35B-A3B generator, calibrated Gemma 4 judge, offline rule checks, 18 unit tests)."
+            },
+            {
+              "label": "Baseline findings",
+              "text": "Judge-scored standalone baseline (blind human calibration pending) averaged 50.7% (99.7% clarity vs. 20.3% factual accuracy) with an 81.7% critical-failure rate."
+            },
+            {
+              "label": "Planned (Not yet built)",
+              "text": "Phase 4 citation-aware RAG/MCP grounding and Phase 5 Kiswahili and voice accessibility."
+            }
+          ],
+          "status": "Active development · Phases 1–3 complete · Private repository",
           "tags": [
-            "Public Services",
-            "Civic AI",
-            "Knowledge Base"
+            "LLM Evaluation",
+            "Knowledge Base",
+            "Python",
+            "Hugging Face",
+            "Responsible AI"
           ],
           "visual": {
             "src": "./media/work/civic-guide-architecture.svg",
-            "alt": "Civic Guide system pipeline showing completed official government knowledge base and 60-question benchmark alongside planned AI assistant stages",
-            "caption": "Current progress: verified government guide and accuracy tests built; assistant coming next.",
+            "alt": "Civic Guide engineering pipeline separating completed Phases 1 to 3 (214-claim KB, frozen 60-question benchmark, 180-run baseline) from planned Phase 4 RAG/MCP and Phase 5 Kiswahili/voice stages",
+            "caption": "Completed Phases 1–3 (solid) vs. planned Phase 4 RAG/MCP and Phase 5 Kiswahili/voice stages (dashed).",
             "fit": "contain"
           },
           "links": [],
-          "note": "Private repository in active development — not yet publicly deployed."
+          "note": "Private repository in active development — no public chatbot is deployed yet."
         },
         {
           "id": "ramalama-local-ai",
           "type": "project",
           "title": "RamaLama — Local AI Inference & Benchmarking",
-          "description": "Explored how to run AI language models locally, without relying on cloud services, using RamaLama, Linux and Podman on a CPU-only virtual machine.",
+          "description": "Evaluated containerized, cloud-free LLM inference on modest CPU-only hardware using RamaLama, rootless Podman, and Ubuntu Linux.",
           "highlights": [
             {
-              "label": "Implementation",
-              "text": "Successfully ran models from Hugging Face and Ollama, overcoming installation and compatibility challenges."
+              "label": "Architecture & stack",
+              "text": "RamaLama 0.26.0, rootless Podman 4.9.3, Ubuntu 24.04.5 LTS VM (4 vCPUs, 7.8 GiB RAM), testing Hugging Face GGUF and Ollama transports."
             },
             {
-              "label": "Evaluation",
-              "text": "Benchmarked model speed and performance, identifying trade-offs between efficiency, hardware limitations and response quality."
+              "label": "Verified benchmarks",
+              "text": "ollama://tinyllama achieved 39.91 t/s prefill, 12.49 t/s generation, and 54.48 s mean latency with post-reboot model persistence."
             },
             {
-              "label": "Key findings",
-              "text": "Demonstrated that local AI inference is feasible on modest hardware, while documenting memory constraints, slower processing and limitations with larger models."
+              "label": "Key limitations",
+              "text": "Documented CLI/version compatibility regressions (0.18.0 vs. 0.26.0), RAM ceilings, and latency trade-offs for larger models."
             }
           ],
           "status": "Independent technical project · 2026",
@@ -86,17 +106,35 @@
           "id": "gaia-agent",
           "type": "project",
           "title": "GAIA Research Agent",
-          "description": "A free AI research assistant built to run on a personal laptop — searching the web, reading files, and transcribing audio without paid AI subscriptions.",
-          "status": "Local prototype · Tested on 20 course questions",
+          "description": "Local-first tool-using research agent built to run on a personal laptop at zero API cost for web lookup, file parsing, and audio transcription.",
+          "highlights": [
+            {
+              "label": "Architecture & stack",
+              "text": "Python 3.11 agent loop backed by a local SHA-256-verified Qwen model served via llama.cpp with web, file, and local audio tools."
+            },
+            {
+              "label": "Verified evaluation",
+              "text": "41 local tests and 3/3 synthetic tool-use checks passed; across 20 GAIA tasks, 7 returned answers, 10 abstained, and 3 produced invalid outputs (no official GAIA score claimed)."
+            },
+            {
+              "label": "Honest boundaries",
+              "text": "All 5 private attachments and both audio files processed locally; outputs remain ungraded pending formal review."
+            }
+          ],
+          "status": "Local prototype · 20 GAIA course tasks evaluated",
           "tags": [
             "AI Agents",
             "Python",
+            "llama.cpp",
+            "Qwen",
             "Evaluation"
           ],
           "visual": {
             "src": "./media/work/gaia-huggingface-project.jpg",
             "alt": "Public Hugging Face Space overview page for Janine Makorre's local-first GAIA Research Agent",
-            "caption": "Project overview hosted on Hugging Face; the assistant runs locally at zero API cost.",
+            "secondarySrc": "./media/work/gaia-evaluation-findings.jpg",
+            "secondaryAlt": "Verified progress summary from the Hugging Face Space showing 41 local tests passed, 3/3 synthetic tool-use checks, and 20 GAIA task outcomes (7 answers, 10 abstentions, 3 invalid)",
+            "caption": "Hugging Face Space overview and verified local test & 20-task evaluation record.",
             "fit": "contain"
           },
           "links": [
@@ -114,10 +152,21 @@
           "id": "renewable-energy",
           "type": "project",
           "title": "Kenya Renewable Energy Forecasting",
-          "description": "Analyzed Kenya's national electricity data to forecast seasonal power demand and support cleaner energy planning.",
+          "description": "Seasonal electricity demand forecasting on Kenya's national power generation dataset to inform clean-energy capacity planning.",
+          "highlights": [
+            {
+              "label": "Problem & dataset",
+              "text": "Historical Kenyan national electricity generation and consumption series capturing recurring seasonal demand shifts."
+            },
+            {
+              "label": "Approach & stack",
+              "text": "SARIMAX seasonal time-series modeling and visual diagnostics built in Python (pandas, statsmodels, Matplotlib)."
+            }
+          ],
           "status": "Completed analysis · Collaborative project",
           "tags": [
             "Time-Series Forecasting",
+            "SARIMAX",
             "Clean Energy",
             "Python"
           ],
@@ -138,11 +187,22 @@
           "id": "flightrisk",
           "type": "project",
           "title": "FlightRisk",
-          "description": "Explored decades of aviation accident records to see how aircraft type and flight conditions relate to injury severity.",
+          "description": "Exploratory safety analysis of multi-decade aviation accident records examining how aircraft make and operating conditions relate to injury severity.",
+          "highlights": [
+            {
+              "label": "Problem & dataset",
+              "text": "Cleaned historical aviation accident records to evaluate fleet risk across aircraft makes and flight phases."
+            },
+            {
+              "label": "Approach & stack",
+              "text": "Exploratory data cleaning, statistical aggregation, and comparative safety charts in Python (pandas, Matplotlib)."
+            }
+          ],
           "status": "Completed exploratory analysis",
           "tags": [
             "Data Analysis",
             "Safety Records",
+            "Python",
             "Visualization"
           ],
           "visual": {
@@ -162,17 +222,30 @@
           "id": "financial-guardian",
           "type": "project",
           "title": "Financial Guardian AI",
-          "description": "Studied mobile-loan borrowing patterns on synthetic data to spot overlapping loans linked to hidden debt spirals and default risk.",
+          "description": "Machine learning risk analysis on synthetic mobile-lending records to detect overlapping loans linked to hidden debt spirals and default risk.",
+          "highlights": [
+            {
+              "label": "Problem & dataset",
+              "text": "Synthetic mobile-loan borrower dataset modeling multi-lender borrowing, active-loan counts, and repayment ratios."
+            },
+            {
+              "label": "Approach & stack",
+              "text": "Feature engineering, borrower segmentation, and default-risk classification in Python (pandas, scikit-learn, Matplotlib)."
+            }
+          ],
           "status": "Completed group project · Synthetic data",
           "tags": [
             "Risk Modeling",
             "Machine Learning",
-            "Python"
+            "Python",
+            "Synthetic Data"
           ],
           "visual": {
             "src": "./media/work/financial-guardian-active-loans.png",
             "alt": "Boxplot from Phase4_Project_Notebook.ipynb comparing the number of active loans for defaulted versus non-defaulted users",
-            "caption": "Active mobile loans compared across defaulted and non-defaulted borrowers.",
+            "secondarySrc": "./media/work/financial-guardian-repayment-ratio.png",
+            "secondaryAlt": "Chart from Phase4_Project_Notebook.ipynb comparing repayment ratios across defaulted and non-defaulted mobile-loan borrowers",
+            "caption": "Active mobile loans and repayment ratios compared across defaulted and non-defaulted borrowers (synthetic dataset).",
             "fit": "contain"
           },
           "links": [
