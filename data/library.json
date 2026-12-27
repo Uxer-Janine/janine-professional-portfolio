@@ -38,35 +38,29 @@
         {
           "id": "ramalama-local-ai",
           "type": "project",
-          "title": "RamaLama — Local AI Inference & Performance Benchmarking",
-          "description": "Independent evaluation of private, offline LLM inference on CPU-only hardware using RamaLama 0.26.0 and rootless Podman 4.9.3 in an Ubuntu 24.04.5 LTS VM (4 vCPUs, 7.8 GiB RAM).",
+          "title": "RamaLama — Local AI Inference & Benchmarking",
+          "description": "Explored how to run AI language models locally, without relying on cloud services, using RamaLama, Linux and Podman on a CPU-only virtual machine.",
           "highlights": [
             {
-              "label": "Transports",
-              "text": "Verified GGUF runs via Hugging Face (Q2_K, 461 MB) and daemonless Ollama Registry (608 MB); historical OCI granite-7b returned HTTP 401."
+              "label": "Implementation",
+              "text": "Successfully ran models from Hugging Face and Ollama, overcoming installation and compatibility challenges."
             },
             {
-              "label": "Benchmarks",
-              "text": "ollama://tinyllama hit 39.91 t/s prefill, 12.49 t/s generation (54.48 s avg); HF Q2_K hit 35.24 / 13.61 t/s."
+              "label": "Evaluation",
+              "text": "Benchmarked model speed and performance, identifying trade-offs between efficiency, hardware limitations and response quality."
             },
             {
-              "label": "Compatibility",
-              "text": "Solved Ubuntu PEP 668 via rootless pipx, 0.18 -> 0.26 shortname drift via explicit URIs, and stdin hangs via < /dev/null."
-            },
-            {
-              "label": "Lessons",
-              "text": "8 GB RAM limits 7B/8B models, container cold-start adds latency, and 2-bit Q2_K hurts 1.1B factual coherence."
+              "label": "Key findings",
+              "text": "Demonstrated that local AI inference is feasible on modest hardware, while documenting memory constraints, slower processing and limitations with larger models."
             }
           ],
-          "status": "Completed independent evaluation · MIT licensed",
+          "status": "Independent technical project · 2026",
           "tags": [
             "RamaLama",
             "Podman",
             "Linux",
             "Hugging Face",
-            "GGUF",
             "Local AI",
-            "LLM Inference",
             "Benchmarking"
           ],
           "visual": {
