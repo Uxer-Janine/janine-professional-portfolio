@@ -64,7 +64,7 @@ When you purchase a personal domain (for example `janinemakorre.com`):
 
 1. **Add DNS records at your registrar:**
    - For an apex domain (`janinemakorre.com`), add GitHub Pages `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and optionally `AAAA` records (`2606:50c0:8000::153` through `8003::153`).
-   - For `www.janinemakorre.com`, add a `CNAME` record pointing to `uxer-janine.github.io`.
+   - For `www.janinemakorre.com`, add a `CNAME` record pointing to `janinerobi.github.io`.
 2. **Configure GitHub Pages:**
    - Go to **Repository Settings → Pages → Custom domain**, enter your domain, save (this creates a `CNAME` file at the repository root), and enable **Enforce HTTPS** once DNS propagates.
 3. **Update absolute metadata URLs:**
