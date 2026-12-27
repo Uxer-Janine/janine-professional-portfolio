@@ -353,6 +353,13 @@ main {
   transform: translateY(-3px);
 }
 
+.book-cover.is-lifted {
+  opacity: 0.22;
+  transform: translateY(-4px) scale(0.98);
+  box-shadow: 0 8px 18px -10px rgba(23, 26, 56, 0.16);
+  pointer-events: none;
+}
+
 .book-number {
   font-size: 0.76rem;
   font-weight: 600;
@@ -476,12 +483,15 @@ main {
   padding: clamp(12px, 2.5vw, 32px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s var(--ease-editorial), visibility 0.25s;
 }
 
 .book-modal.is-open {
   opacity: 1;
   visibility: visible;
+}
+
+.book-modal.is-closing {
+  pointer-events: none;
 }
 
 .book-backdrop {
@@ -490,6 +500,7 @@ main {
   background: rgba(23, 26, 56, 0.44);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  will-change: opacity;
 }
 
 .book-dialog {
@@ -505,12 +516,85 @@ main {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transform: translateY(14px) scale(0.985);
-  transition: transform 0.32s var(--ease-editorial);
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 
-.book-modal.is-open .book-dialog {
-  transform: translateY(0) scale(1);
+/* Hinged clothbound cover flap synced with book open & close motion */
+.book-cover-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 4vw, 52px) clamp(32px, 4vw, 52px) clamp(32px, 4vw, 52px) clamp(48px, 5vw, 68px);
+  border-radius: inherit;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  box-shadow: 18px 10px 42px rgba(23, 26, 56, 0.28);
+  will-change: transform, opacity;
+}
+
+.book-cover-flap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  background: rgba(0, 0, 0, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.book-flap-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  opacity: 0.82;
+}
+
+.book-flap-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
+  line-height: 1.14;
+  margin: auto 0;
+}
+
+.book-cover-flap[data-theme="navy"] {
+  background: linear-gradient(155deg, #1F244B 0%, #171A38 100%);
+  color: var(--bg-ivory);
+}
+
+.book-cover-flap[data-theme="burgundy"] {
+  background: linear-gradient(155deg, #A11D53 0%, #8F1748 100%);
+  color: var(--bg-ivory);
+}
+
+.book-cover-flap[data-theme="blush"] {
+  background: linear-gradient(155deg, #FBE7EF 0%, #F5D3E1 100%);
+  color: var(--ink-navy);
+}
+
+.book-cover-flap[data-theme="peach"] {
+  background: linear-gradient(155deg, #FFE3D2 0%, #FBCBB0 100%);
+  color: var(--ink-navy);
+}
+
+.book-cover-flap[data-theme="life-vivid"] {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(232, 62, 121, 0.28) 0%, rgba(232, 62, 121, 0) 52%),
+    linear-gradient(145deg, #FFE2C8 0%, #F9C9DA 55%, #FFD7BA 100%);
+  color: var(--ink-navy);
+}
+
+.book-cover-flap[data-theme="footprint-vivid"] {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(255, 216, 194, 0.34) 0%, rgba(255, 216, 194, 0) 48%),
+    linear-gradient(145deg, #C71F63 0%, #8F1748 54%, #2B1A4A 100%);
+  color: var(--bg-ivory);
 }
 
 /* Quiet Editorial Folio Top Bar */
@@ -674,8 +758,7 @@ main {
 .spread {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  min-height: 520px;
-
+  min-height: 100%;
 }
 
 .spread > *,
@@ -709,12 +792,12 @@ main {
 
 .editorial-main {
   margin: auto 0;
-  max-width: 39ch;
+  max-width: 44ch;
 }
 
 .editorial-footer {
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -856,6 +939,66 @@ main {
   font-size: 1rem;
   color: var(--ink-body);
   line-height: 1.78;
+}
+
+/* Concise Technical Highlights (used where multi-dimensional technical depth is needed) */
+.project-highlights {
+  list-style: none;
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.project-highlights li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: var(--ink-body);
+}
+
+.project-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--brand-burgundy);
+  opacity: 0.72;
+}
+
+.project-highlights strong {
+  color: var(--ink-navy);
+  font-weight: 600;
+}
+
+.spread.has-highlights .page-right {
+  padding: clamp(18px, 2.4vw, 26px) clamp(26px, 3.6vw, 44px) 18px;
+}
+
+.spread.has-highlights .editorial-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.spread.has-highlights .project-title {
+  font-size: clamp(1.38rem, 2.05vw, 1.78rem);
+}
+
+.spread.has-highlights .editorial-rule {
+  margin: 12px 0 14px;
+}
+
+.spread.has-highlights .project-description {
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
+.spread.has-highlights .project-colophon {
+  margin-bottom: 12px;
+  gap: 4px;
 }
 
 /* Quiet Magazine Colophon Metadata */
@@ -1331,56 +1474,231 @@ main {
   }
 }
 
-/* Shared paper motion for reader leaves and native document transitions. */
-@keyframes paperTurn {
-  0% { transform: perspective(1800px) rotateY(0deg); filter: brightness(1); }
-  45% { transform: perspective(1800px) rotateY(var(--turn-mid, -72deg)) skewY(var(--turn-curl, -2deg)); filter: brightness(.84); }
-  100% { transform: perspective(1800px) rotateY(var(--turn-end, -165deg)); filter: brightness(.96); }
+/* ==========================================================================
+   Cohesive 3D Paper Motion — In-Book Spreads & Work <-> About Transitions
+   ========================================================================== */
+.book-spread-viewport.is-turning {
+  overflow: hidden;
 }
-.turn-leaf {
+
+.turn-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+.turn-stage-mobile {
+  perspective: 1800px;
+}
+
+/* Desktop two-sided turning leaf */
+.turn-hold {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.turn-hold > .page-left,
+.turn-hold > .page-right {
+  width: 100%;
+  height: 100%;
+}
+
+.turn-cast-shadow,
+.turn-reveal-shadow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.turn-cast-shadow {
+  inset: 0;
+  z-index: 2;
+}
+
+.turn-cast-left {
+  background: linear-gradient(to left, rgba(23, 26, 56, 0.28) 0%, rgba(23, 26, 56, 0.08) 42%, rgba(23, 26, 56, 0) 100%);
+}
+
+.turn-cast-right {
+  background: linear-gradient(to right, rgba(23, 26, 56, 0.28) 0%, rgba(23, 26, 56, 0.08) 42%, rgba(23, 26, 56, 0) 100%);
+}
+
+.turn-reveal-shadow {
+  z-index: 2;
+}
+
+.turn-reveal-right {
+  background: linear-gradient(to right, rgba(23, 26, 56, 0.22) 0%, rgba(23, 26, 56, 0.05) 38%, rgba(23, 26, 56, 0) 100%);
+}
+
+.turn-reveal-left {
+  background: linear-gradient(to left, rgba(23, 26, 56, 0.22) 0%, rgba(23, 26, 56, 0.05) 38%, rgba(23, 26, 56, 0) 100%);
+}
+
+.turn-sheet {
   position: absolute;
   z-index: 4;
-  margin: 0;
-  overflow: hidden;
-  pointer-events: none;
-  backface-visibility: hidden;
-  transform-origin: left center;
-  box-shadow: 14px 8px 28px rgba(23,26,56,.19);
-  border-radius: 0 7px 16px 0;
-  animation: paperTurn 480ms cubic-bezier(.3,.05,.2,1) both;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
-.turn-leaf::after {
+
+.turn-sheet-next {
+  transform-origin: left center;
+}
+
+.turn-sheet-prev {
+  transform-origin: right center;
+}
+
+.turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper-white);
+}
+
+.turn-face > .page-left,
+.turn-face > .page-right {
+  width: 100%;
+  height: 100%;
+}
+
+.turn-face::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(23,26,56,.13), transparent 12%, rgba(255,255,255,.2) 75%, rgba(23,26,56,.12));
   pointer-events: none;
 }
-.turn-leaf-prev {
-  --turn-mid: 72deg;
-  --turn-end: 165deg;
-  --turn-curl: 2deg;
-  transform-origin: right center;
-  border-radius: 7px 0 0 16px;
-  box-shadow: -14px 8px 28px rgba(23,26,56,.19);
+
+.turn-sheet-next .turn-face-front::after {
+  background: linear-gradient(90deg, rgba(23, 26, 56, 0.11) 0%, transparent 10%, rgba(255, 255, 255, 0.18) 78%, rgba(23, 26, 56, 0.07) 100%);
 }
-/* Real links preserve URLs/history; unsupported browsers navigate normally. */
+
+.turn-sheet-next .turn-face-back {
+  transform: rotateY(180deg);
+}
+
+.turn-sheet-next .turn-face-back::after {
+  background: linear-gradient(270deg, rgba(23, 26, 56, 0.11) 0%, transparent 12%, rgba(255, 249, 243, 0.14) 80%, rgba(23, 26, 56, 0.05) 100%);
+}
+
+.turn-sheet-prev .turn-face-front::after {
+  background: linear-gradient(270deg, rgba(23, 26, 56, 0.11) 0%, transparent 10%, rgba(255, 255, 255, 0.18) 78%, rgba(23, 26, 56, 0.07) 100%);
+}
+
+.turn-sheet-prev .turn-face-back {
+  transform: rotateY(180deg);
+}
+
+.turn-sheet-prev .turn-face-back::after {
+  background: linear-gradient(90deg, rgba(23, 26, 56, 0.11) 0%, transparent 12%, rgba(255, 249, 243, 0.14) 80%, rgba(23, 26, 56, 0.05) 100%);
+}
+
+/* Mobile single-leaf page turn */
+.turn-mobile-hold,
+.turn-mobile-leaf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper-white);
+}
+
+.turn-mobile-hold {
+  z-index: 1;
+}
+
+.turn-mobile-leaf {
+  z-index: 3;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.turn-mobile-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 26, 56, 0.12) 0%, transparent 10%, rgba(255, 255, 255, 0.16) 80%, rgba(23, 26, 56, 0.08) 100%);
+  pointer-events: none;
+}
+
+/* Work <-> About Continuous Edition Page-Turn Stage */
+.is-edition-turning body {
+  overflow-x: hidden;
+}
+
+.edition-turn-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 2200px;
+  perspective-origin: 0% 50%;
+}
+
+.edition-turn-hold {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-ivory);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.edition-under-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(23, 26, 56, 0.24) 0%, rgba(23, 26, 56, 0.07) 35%, rgba(23, 26, 56, 0) 75%);
+  pointer-events: none;
+}
+
+.edition-turn-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--bg-ivory);
+  overflow: hidden;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.edition-turn-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 26, 56, 0.10) 0%, transparent 8%, rgba(255, 255, 255, 0.18) 82%, rgba(23, 26, 56, 0.08) 100%);
+  pointer-events: none;
+}
+
+/* Native multi-page fallback when navigating directly without JS interception */
 @view-transition { navigation: auto; }
-::view-transition-group(root) { animation-duration: 480ms; }
+::view-transition-group(root) { animation-duration: 460ms; }
 ::view-transition-new(root) { animation: none; }
 ::view-transition-old(root) {
   z-index: 2;
   backface-visibility: hidden;
   transform-origin: left center;
-  animation: paperTurn 480ms cubic-bezier(.3,.05,.2,1) both;
-  box-shadow: 16px 0 40px rgba(23,26,56,.18);
+  animation: editionFallbackTurn 460ms cubic-bezier(0.28, 0.08, 0.22, 1) both;
 }
-html:not([data-edition="about"])::view-transition-old(root) {
-  --turn-mid: 72deg;
-  --turn-end: 165deg;
-  --turn-curl: 2deg;
-  transform-origin: right center;
+
+@keyframes editionFallbackTurn {
+  0% { transform: perspective(2200px) rotateY(0deg); opacity: 1; }
+  60% { transform: perspective(2200px) rotateY(-68deg); opacity: 0.94; }
+  100% { transform: perspective(2200px) rotateY(-104deg); opacity: 0; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
     animation: none !important;

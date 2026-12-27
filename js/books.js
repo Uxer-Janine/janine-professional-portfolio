@@ -1,11 +1,19 @@
 import { PageTurn } from './page-turn.js';
+import { EditionTurnNavigator } from './edition-turn.js';
 
 /* ==========================================================================
    Janine Makorre — Reusable Interactive Book Reader
-   Accessible dialog, clickable TOC, URL hash deep links, keyboard & swipe
+   Cohesive book open/close FLIP motion, bidirectional 3D page turns,
+   Work <-> About page-turn transitions, clickable TOC, deep links & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json?v=paper-turn-1';
+const DATA_URL = './data/library.json?v=paper-turn-2';
+const BOOK_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const BOOK_CLOSE_EASE = 'cubic-bezier(0.28, 0.08, 0.22, 1)';
+const BOOK_OPEN_DURATION = 440;
+const BOOK_CLOSE_DURATION = 400;
+
+let cachedLibraryData = null;
 
 function escapeHtml(str = '') {
   return String(str)
@@ -41,7 +49,7 @@ function renderVisual(visual, extraClass = '') {
     const tiles = visual.collage
       .map((item) => {
         const pos = item.pos ? ` style="object-position: ${escapeHtml(item.pos)};"` : '';
-        return `<div class="collage-tile"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${pos} loading="lazy" decoding="async"></div>`;
+        return `<div class="collage-tile"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}"${pos} loading="eager" decoding="async"></div>`;
       })
       .join('');
     return `
@@ -59,8 +67,8 @@ function renderVisual(visual, extraClass = '') {
     return `
       <figure>
         <div class="visual-frame visual-dual-stack ${fitClass}">
-          <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="lazy" decoding="async">
-          <img src="${escapeHtml(visual.secondarySrc)}" alt="${escapeHtml(visual.secondaryAlt || visual.alt)}" loading="lazy" decoding="async">
+          <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="eager" decoding="async">
+          <img src="${escapeHtml(visual.secondarySrc)}" alt="${escapeHtml(visual.secondaryAlt || visual.alt)}" loading="eager" decoding="async">
         </div>
         ${visual.caption ? `<figcaption class="visual-caption">${escapeHtml(visual.caption)}</figcaption>` : ''}
       </figure>
@@ -70,7 +78,7 @@ function renderVisual(visual, extraClass = '') {
   return `
     <figure>
       <div class="visual-frame ${fitClass}">
-        <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="lazy" decoding="async">
+        <img src="${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" loading="eager" decoding="async">
       </div>
       ${visual.caption ? `<figcaption class="visual-caption">${escapeHtml(visual.caption)}</figcaption>` : ''}
     </figure>
@@ -156,6 +164,13 @@ function renderSpread(book, page, direction, pageIndex) {
 
   const tagsLine = (page.tags || []).map(escapeHtml).join('  ·  ');
 
+  const hasHighlights = Array.isArray(page.highlights) && page.highlights.length > 0;
+  const highlightsHtml = hasHighlights
+    ? `<ul class="project-highlights">${page.highlights
+        .map((item) => `<li><strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.text)}</li>`)
+        .join('')}</ul>`
+    : '';
+
   const linksHtml = (page.links || [])
     .map((link, idx) => {
       const variant = idx === 0 ? 'link-btn-primary' : 'link-btn-secondary';
@@ -164,7 +179,7 @@ function renderSpread(book, page, direction, pageIndex) {
     .join('');
 
   return `
-    <div class="spread ${dirClass}">
+    <div class="spread ${dirClass}${hasHighlights ? ' has-highlights' : ''}">
       <div class="page-left">
         ${renderVisual(page.visual)}
       </div>
@@ -174,6 +189,7 @@ function renderSpread(book, page, direction, pageIndex) {
           <h3 class="project-title">${escapeHtml(page.title)}</h3>
           <div class="editorial-rule" aria-hidden="true"></div>
           <p class="project-description">${escapeHtml(page.description)}</p>
+          ${highlightsHtml}
         </div>
         <div class="editorial-footer">
           <div class="project-colophon">
@@ -189,14 +205,34 @@ function renderSpread(book, page, direction, pageIndex) {
   `;
 }
 
+function preloadPageImages(page) {
+  if (!page) return;
+  const srcs = [];
+  if (page.visual?.src) srcs.push(page.visual.src);
+  if (page.visual?.secondarySrc) srcs.push(page.visual.secondarySrc);
+  if (Array.isArray(page.visual?.collage)) {
+    page.visual.collage.forEach((tile) => { if (tile.src) srcs.push(tile.src); });
+  }
+  if (page.icon) srcs.push(page.icon);
+  srcs.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
 class LibraryReader {
   constructor(books) {
-    this.books = new Map(books.map((b) => [b.id, b]));
+    this.books = new Map();
     this.activeBook = null;
     this.pageIndex = 0;
     this.triggerEl = null;
+    this.savedScrollY = 0;
     this.touchStartX = null;
     this.touchStartY = null;
+    this.transitionToken = 0;
+    this.shellAnims = [];
+    this.coverFlap = null;
+    this.motion = matchMedia('(prefers-reduced-motion: reduce)');
 
     this.modal = document.getElementById('book-modal');
     this.dialog = this.modal.querySelector('.book-dialog');
@@ -214,7 +250,51 @@ class LibraryReader {
     this.dotsEl = document.getElementById('page-dots');
     this.liveEl = document.getElementById('book-live-region');
 
+    this.setBooks(books);
     this.bindEvents();
+  }
+
+  setBooks(books) {
+    this.books = new Map(books.map((b) => [b.id, b]));
+  }
+
+  cancelShellMotion() {
+    this.shellAnims.forEach((anim) => {
+      try { anim.cancel(); } catch (_) { /* ignore */ }
+    });
+    this.shellAnims = [];
+    if (this.coverFlap) {
+      this.coverFlap.remove();
+      this.coverFlap = null;
+    }
+    this.dialog.style.transform = '';
+    this.dialog.style.opacity = '';
+    this.backdrop.style.opacity = '';
+  }
+
+  createCoverFlap(book) {
+    const flap = document.createElement('div');
+    flap.className = 'book-cover-flap';
+    flap.dataset.theme = book.theme;
+    flap.setAttribute('aria-hidden', 'true');
+    flap.innerHTML = `
+      <span class="book-flap-number">${escapeHtml(book.number)}</span>
+      <span class="book-flap-title">${escapeHtml(book.title)}</span>
+    `;
+    return flap;
+  }
+
+  computeFlipTransform(triggerEl) {
+    if (!triggerEl || !triggerEl.isConnected) return null;
+    const triggerRect = triggerEl.getBoundingClientRect();
+    const dialogRect = this.dialog.getBoundingClientRect();
+    if (!triggerRect.width || !dialogRect.width) return null;
+
+    const dx = (triggerRect.left + triggerRect.width / 2) - (dialogRect.left + dialogRect.width / 2);
+    const dy = (triggerRect.top + triggerRect.height / 2) - (dialogRect.top + dialogRect.height / 2);
+    const sx = Math.max(0.22, Math.min(0.92, triggerRect.width / dialogRect.width));
+    const sy = Math.max(0.24, Math.min(0.92, triggerRect.height / dialogRect.height));
+    return { dx, dy, sx, sy };
   }
 
   bindEvents() {
@@ -283,7 +363,7 @@ class LibraryReader {
   trapFocus(e) {
     const focusables = [...this.dialog.querySelectorAll(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    )].filter(el => el.getClientRects().length);
+    )].filter((el) => el.getClientRects().length);
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
@@ -297,54 +377,183 @@ class LibraryReader {
     }
   }
 
+  setBackgroundInert(flag) {
+    document.querySelectorAll('body > header, body > main, body > footer').forEach((el) => {
+      el.inert = flag;
+    });
+  }
+
   open(bookId, pageIndex = 0, triggerEl = null, updateHash = true) {
     const book = this.books.get(bookId);
     if (!book) return;
 
+    this.transitionToken += 1;
+    const token = this.transitionToken;
     this.pageTurn.cancel();
+    this.cancelShellMotion();
+
+    if (!this.activeBook) {
+      this.savedScrollY = window.scrollY;
+    }
+
+    if (this.triggerEl && this.triggerEl !== triggerEl) {
+      this.triggerEl.classList.remove('is-lifted');
+    }
+
     this.activeBook = book;
     this.pageIndex = Math.max(0, Math.min(pageIndex, book.pages.length - 1));
     this.triggerEl = triggerEl || document.querySelector(`[data-book-id="${bookId}"]`);
 
     this.titleEl.textContent = `${book.number} · ${book.title}`;
+    this.dialog.dataset.bookTheme = book.theme;
     this.tocDrawer.hidden = true;
     this.tocBtn.setAttribute('aria-expanded', 'false');
 
     this.buildToc();
     this.buildDots();
-    this.renderCurrent('next', updateHash);
+    this.renderCurrent('next', updateHash, false);
 
     this.modal.hidden = false;
-    requestAnimationFrame(() => {
-      if (this.activeBook) this.modal.classList.add('is-open');
-    });
+    this.modal.classList.remove('is-closing');
+    this.modal.classList.add('is-open');
     document.body.classList.add('modal-open');
-    document.querySelectorAll('body > header, body > main, body > footer').forEach(el => { el.inert = true; });
-    this.closeBtn.focus();
+    this.setBackgroundInert(true);
+
+    if (this.triggerEl) {
+      this.triggerEl.classList.add('is-lifted');
+    }
+
+    if (!this.motion.matches) {
+      const flip = this.computeFlipTransform(this.triggerEl);
+      const fromTransform = flip
+        ? `translate(${flip.dx}px, ${flip.dy}px) scale(${flip.sx}, ${flip.sy}) perspective(1800px) rotateY(-12deg)`
+        : 'translateY(18px) scale(0.94) perspective(1800px) rotateY(-10deg)';
+
+      const dialogAnim = this.dialog.animate(
+        [
+          { transform: fromTransform, opacity: 0.45 },
+          { transform: 'translate(0px, 0px) scale(1, 1) perspective(1800px) rotateY(0deg)', opacity: 1 }
+        ],
+        { duration: BOOK_OPEN_DURATION, easing: BOOK_OPEN_EASE, fill: 'both' }
+      );
+
+      const backdropAnim = this.backdrop.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 300, easing: BOOK_OPEN_EASE, fill: 'both' }
+      );
+
+      // Tactile hinged cover swings open over the spread as the book lifts off the shelf
+      const flap = this.createCoverFlap(book);
+      this.coverFlap = flap;
+      this.dialog.append(flap);
+      const flapAnim = flap.animate(
+        [
+          { transform: 'perspective(1800px) rotateY(0deg)', opacity: 1 },
+          { transform: 'perspective(1800px) rotateY(-88deg)', opacity: 0.85, offset: 0.58 },
+          { transform: 'perspective(1800px) rotateY(-140deg)', opacity: 0 }
+        ],
+        { duration: BOOK_OPEN_DURATION, easing: BOOK_OPEN_EASE, fill: 'forwards' }
+      );
+
+      this.shellAnims = [dialogAnim, backdropAnim, flapAnim];
+      const cleanup = () => {
+        if (this.transitionToken !== token) return;
+        this.cancelShellMotion();
+      };
+      dialogAnim.addEventListener('finish', cleanup, { once: true });
+      setTimeout(cleanup, BOOK_OPEN_DURATION + 120);
+    }
+
+    this.closeBtn.focus({ preventScroll: true });
   }
 
-  close() {
+  close(immediate = false) {
     if (!this.activeBook) return;
+
+    this.transitionToken += 1;
+    const token = this.transitionToken;
+    const closingBook = this.activeBook;
+    const returnTrigger = this.triggerEl;
+    const scrollYToRestore = this.savedScrollY;
+
     this.pageTurn.cancel();
-    this.modal.classList.remove('is-open');
-    document.body.classList.remove('modal-open');
-    document.querySelectorAll('body > header, body > main, body > footer').forEach(el => { el.inert = false; });
+    this.cancelShellMotion();
     this.activeBook = null;
+    this.tocDrawer.hidden = true;
+    this.tocBtn.setAttribute('aria-expanded', 'false');
 
     if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
     }
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finish = () => {
-      if (!this.activeBook) this.modal.hidden = true;
-      if (!this.activeBook && this.triggerEl) this.triggerEl.focus();
+    const finalizeClose = () => {
+      if (this.transitionToken !== token) return;
+      this.cancelShellMotion();
+      this.modal.classList.remove('is-open', 'is-closing');
+      this.modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      this.setBackgroundInert(false);
+
+      if (returnTrigger) {
+        returnTrigger.classList.remove('is-lifted');
+      }
+      if (Math.abs(window.scrollY - scrollYToRestore) > 2) {
+        window.scrollTo({ top: scrollYToRestore, behavior: 'instant' });
+      }
+      if (!immediate && returnTrigger && returnTrigger.isConnected) {
+        returnTrigger.focus({ preventScroll: true });
+      }
     };
-    if (prefersReduced) {
-      finish();
-    } else {
-      setTimeout(finish, 220);
+
+    if (immediate || this.motion.matches) {
+      finalizeClose();
+      return;
     }
+
+    this.modal.classList.add('is-closing');
+
+    // Measure live shelf target so the book glides cleanly back to its original slot
+    const flip = this.computeFlipTransform(returnTrigger);
+    const toTransform = flip
+      ? `translate(${flip.dx}px, ${flip.dy}px) scale(${flip.sx}, ${flip.sy}) perspective(1800px) rotateY(10deg)`
+      : 'translateY(18px) scale(0.92) perspective(1800px) rotateY(10deg)';
+
+    // Hinged cover sweeps shut first, then the closed book settles back onto the shelf
+    const flap = this.createCoverFlap(closingBook);
+    this.coverFlap = flap;
+    this.dialog.append(flap);
+
+    const flapAnim = flap.animate(
+      [
+        { transform: 'perspective(1800px) rotateY(-136deg)', opacity: 0 },
+        { transform: 'perspective(1800px) rotateY(-56deg)', opacity: 0.92, offset: 0.32 },
+        { transform: 'perspective(1800px) rotateY(0deg)', opacity: 1, offset: 0.62 },
+        { transform: 'perspective(1800px) rotateY(0deg)', opacity: 1 }
+      ],
+      { duration: BOOK_CLOSE_DURATION, easing: BOOK_CLOSE_EASE, fill: 'forwards' }
+    );
+
+    const dialogAnim = this.dialog.animate(
+      [
+        { transform: 'translate(0px, 0px) scale(1, 1) perspective(1800px) rotateY(0deg)', opacity: 1 },
+        { transform: 'translate(0px, 2px) scale(0.985, 0.985) perspective(1800px) rotateY(3deg)', opacity: 1, offset: 0.28 },
+        { transform: toTransform, opacity: 0 }
+      ],
+      { duration: BOOK_CLOSE_DURATION, easing: BOOK_CLOSE_EASE, fill: 'forwards' }
+    );
+
+    const backdropAnim = this.backdrop.animate(
+      [
+        { opacity: 1 },
+        { opacity: 0.72, offset: 0.35 },
+        { opacity: 0 }
+      ],
+      { duration: BOOK_CLOSE_DURATION, easing: BOOK_CLOSE_EASE, fill: 'forwards' }
+    );
+
+    this.shellAnims = [flapAnim, dialogAnim, backdropAnim];
+    dialogAnim.addEventListener('finish', finalizeClose, { once: true });
+    setTimeout(finalizeClose, BOOK_CLOSE_DURATION + 140);
   }
 
   buildToc() {
@@ -401,6 +610,10 @@ class LibraryReader {
     }, direction, animate);
     if (hadFocus) this.viewport.focus({ preventScroll: true });
 
+    // Preload immediate neighbor pages so subsequent page turns never show blank images
+    preloadPageImages(book.pages[this.pageIndex + 1]);
+    preloadPageImages(book.pages[this.pageIndex - 1]);
+
     this.prevBtn.disabled = this.pageIndex === 0;
     this.nextBtn.disabled = this.pageIndex === total - 1;
     if (document.activeElement?.disabled) this.viewport.focus({ preventScroll: true });
@@ -420,7 +633,7 @@ class LibraryReader {
     if (updateHash) {
       const targetHash = `#${book.id}/${page.id}`;
       if (window.location.hash !== targetHash) {
-        history.replaceState(null, '', targetHash);
+        history.replaceState(history.state, '', targetHash);
       }
     }
   }
@@ -443,40 +656,62 @@ class LibraryReader {
   }
 }
 
+async function loadLibraryData() {
+  if (cachedLibraryData) return cachedLibraryData;
+  const response = await fetch(DATA_URL);
+  if (!response.ok) throw new Error(`Failed to load library data (${response.status})`);
+  cachedLibraryData = await response.json();
+  return cachedLibraryData;
+}
+
+function mountBooksForCurrentPage(data, reader) {
+  const workShelf = document.getElementById('work-book-shelf');
+  const aboutShelf = document.getElementById('about-book-shelf');
+  const availableBooks = [];
+
+  if (workShelf) {
+    workShelf.innerHTML = '';
+    data.workBooks.forEach((book) => {
+      availableBooks.push(book);
+      workShelf.appendChild(createBookCoverButton(book));
+    });
+  }
+
+  if (aboutShelf) {
+    aboutShelf.innerHTML = '';
+    [data.lifeBook, data.footprintBook].filter(Boolean).forEach((book) => {
+      availableBooks.push(book);
+      aboutShelf.appendChild(createBookCoverButton(book));
+    });
+  }
+
+  reader.setBooks(availableBooks);
+
+  document.querySelectorAll('.book-cover').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      reader.open(btn.dataset.bookId, 0, btn, true);
+    });
+  });
+}
+
 async function initLibrary() {
   const workShelf = document.getElementById('work-book-shelf');
   const aboutShelf = document.getElementById('about-book-shelf');
   if (!workShelf && !aboutShelf) return;
 
   try {
-    const response = await fetch(DATA_URL);
-    if (!response.ok) throw new Error(`Failed to load library data (${response.status})`);
-    const data = await response.json();
+    const data = await loadLibraryData();
+    const reader = new LibraryReader([]);
+    mountBooksForCurrentPage(data, reader);
 
-    const availableBooks = [];
-
-    if (workShelf) {
-      workShelf.innerHTML = '';
-      data.workBooks.forEach((book) => {
-        availableBooks.push(book);
-        workShelf.appendChild(createBookCoverButton(book));
-      });
-    }
-
-    if (aboutShelf) {
-      aboutShelf.innerHTML = '';
-      [data.lifeBook, data.footprintBook].filter(Boolean).forEach((book) => {
-        availableBooks.push(book);
-        aboutShelf.appendChild(createBookCoverButton(book));
-      });
-    }
-
-    const reader = new LibraryReader(availableBooks);
-
-    document.querySelectorAll('.book-cover').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        reader.open(btn.dataset.bookId, 0, btn, true);
-      });
+    new EditionTurnNavigator({
+      onBeforeLeave: () => {
+        if (reader.activeBook) reader.close(true);
+      },
+      onPageMounted: async () => {
+        const latestData = await loadLibraryData();
+        mountBooksForCurrentPage(latestData, reader);
+      }
     });
 
     reader.openFromHash();
