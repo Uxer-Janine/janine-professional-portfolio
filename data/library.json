@@ -55,7 +55,7 @@
           "links": [
             {
               "label": "View on GitHub",
-              "url": "https://github.com/Uxer-Janine/huggingface-gaia-agent"
+              "url": "https://github.com/janinerobi/huggingface-gaia-agent"
             },
             {
               "label": "Hugging Face Space",
@@ -83,7 +83,7 @@
           "links": [
             {
               "label": "View on GitHub",
-              "url": "https://github.com/Uxer-Janine/Renewable-Energy-Forecasting"
+              "url": "https://github.com/janinerobi/Renewable-Energy-Forecasting"
             }
           ]
         },
@@ -107,7 +107,7 @@
           "links": [
             {
               "label": "View on GitHub",
-              "url": "https://github.com/Uxer-Janine/FlightRisk-Aviation-Accident-Analysis"
+              "url": "https://github.com/janinerobi/FlightRisk-Aviation-Accident-Analysis"
             }
           ]
         },
@@ -131,7 +131,7 @@
           "links": [
             {
               "label": "View on GitHub",
-              "url": "https://github.com/Uxer-Janine/Financial-Guardian-AI-Unmasking-Hidden-Debt-Webs."
+              "url": "https://github.com/janinerobi/Financial-Guardian-AI-Unmasking-Hidden-Debt-Webs."
             }
           ]
         }
@@ -271,7 +271,7 @@
             },
             {
               "label": "Live Showcase",
-              "url": "https://uxer-janine.github.io/outreachy-2026-claim-verification/"
+              "url": "https://janinerobi.github.io/outreachy-2026-claim-verification/"
             },
             {
               "label": "Behance",
@@ -299,7 +299,7 @@
           "links": [
             {
               "label": "GitHub Pilot",
-              "url": "https://github.com/Uxer-Janine/claim-source-benchmark-pilot"
+              "url": "https://github.com/janinerobi/claim-source-benchmark-pilot"
             },
             {
               "label": "Phabricator Guide",
@@ -327,11 +327,11 @@
           "links": [
             {
               "label": "GitHub Repository",
-              "url": "https://github.com/Uxer-Janine/outreachy-docling-task"
+              "url": "https://github.com/janinerobi/outreachy-docling-task"
             },
             {
               "label": "Showcase",
-              "url": "https://uxer-janine.github.io/outreachy-portfolio/"
+              "url": "https://janinerobi.github.io/outreachy-portfolio/"
             }
           ]
         },
@@ -355,7 +355,7 @@
           "links": [
             {
               "label": "Explore Showcase",
-              "url": "https://uxer-janine.github.io/oppia-project-showcase/"
+              "url": "https://janinerobi.github.io/oppia-project-showcase/"
             }
           ]
         }
@@ -395,11 +395,11 @@
           "links": [
             {
               "label": "Live Demo",
-              "url": "https://uxer-janine.github.io/campus-shield/"
+              "url": "https://janinerobi.github.io/campus-shield/"
             },
             {
               "label": "View on GitHub",
-              "url": "https://github.com/Uxer-Janine/campus-shield"
+              "url": "https://github.com/janinerobi/campus-shield"
             }
           ]
         },
@@ -425,7 +425,7 @@
           "links": [
             {
               "label": "View on GitHub",
-              "url": "https://github.com/Uxer-Janine/sauti-salama"
+              "url": "https://github.com/janinerobi/sauti-salama"
             }
           ]
         },
@@ -598,11 +598,11 @@
         "id": "github",
         "type": "platform",
         "title": "GitHub",
-        "handle": "@Uxer-Janine",
+        "handle": "@janinerobi",
         "description": "Code, open-source contributions, data science notebooks, and digital-rights prototypes.",
         "icon": "./media/icons/github.svg",
         "cta": "Explore GitHub",
-        "url": "https://github.com/Uxer-Janine?tab=repositories"
+        "url": "https://github.com/janinerobi?tab=repositories"
       },
       {
         "id": "behance",
