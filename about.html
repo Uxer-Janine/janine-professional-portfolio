@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Janine Makorre</title>
-  <meta name="description" content="About Janine Makorre — Service and Product Designer with a background in Telecommunication and Information Engineering and a growing specialization in Data Science and AI.">
+  <title>About — Janine Makorre · Human-Centered AI Engineer</title>
+  <meta name="description" content="About Janine Makorre — Human-Centered AI Engineer and Service & Product Designer with a background in Telecommunication and Information Engineering. Engineering intelligent systems. Grounded in data and human impact.">
+
+  <!-- Progressive Enhancement Flag -->
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Janine Makorre">
-  <meta property="og:title" content="About — Janine Makorre">
-  <meta property="og:description" content="Designing with people. Building with data.">
+  <meta property="og:title" content="About — Janine Makorre · Human-Centered AI Engineer">
+  <meta property="og:description" content="Engineering intelligent systems. Grounded in data and human impact.">
   <meta property="og:image" content="./media/images/solo.jpg">
 
   <!-- Favicon & Fonts -->
@@ -20,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./css/styles.css?v=paper-turn-5">
+  <link rel="stylesheet" href="./css/styles.css?v=ai-eng-6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -49,23 +52,23 @@
         </div>
 
         <div class="about-copy">
-          <p class="section-kicker">About</p>
+          <p class="section-kicker">Human-Centered AI Engineer</p>
           <h1 class="about-heading" id="about-heading">
             The person<br>
             <em>behind the work.</em>
           </h1>
           <p>
-            Hi, I’m Janine. I’m a Service and Product Designer with a background in Telecommunication and Information Engineering and a growing specialization in Data Science and AI.
+            Hi, I’m Janine — a Human-Centered AI Engineer and Service &amp; Product Designer with a background in Telecommunication and Information Engineering.
           </p>
           <p>
-            Design helps me understand what people actually need. Engineering and data help me make sure what we build is practical, reliable, and holds up in the real world.
+            Design helps me understand what people actually need. Engineering and data help me make sure the intelligent systems we build are accurate, accountable, and hold up in the real world.
           </p>
           <p>
             I care about how people experience systems every day — whether that’s navigating public services, contributing to open-source tools, or advancing girls’ and digital rights.
           </p>
 
           <div class="philosophy-note">
-            <p>“Designing with people. <em>Building with data.”</em></p>
+            <p>“Engineering intelligent systems. <em>Grounded in data and human impact.”</em></p>
           </div>
         </div>
       </div>
@@ -81,9 +84,46 @@
         </p>
 
         <div class="about-books-shelf" id="about-book-shelf">
-          <noscript>
-            <p class="shelf-cue">Find me via the direct links in the footer below.</p>
-          </noscript>
+          <div class="about-book-slot">
+            <button
+              type="button"
+              class="book-cover"
+              data-theme="life-vivid"
+              data-book-id="life-outside-work"
+              aria-haspopup="dialog"
+              aria-label="Open Life Outside Work book (6 pages)"
+            >
+              <span class="book-number">05</span>
+              <span class="book-title">Life Outside Work</span>
+              <span class="book-open-hint" aria-hidden="true">Open book →</span>
+            </button>
+            <p class="project-semantic-summary js-sr-only">
+              Family moments, golf, baking, dancing and celebrating, exploring new experiences, and showing up as a Tech Sis mentoring women and girls in technology.
+            </p>
+          </div>
+
+          <div class="about-book-slot">
+            <button
+              type="button"
+              class="book-cover"
+              data-theme="footprint-vivid"
+              data-book-id="digital-footprint"
+              aria-haspopup="dialog"
+              aria-label="Open My Digital Footprint book (6 pages)"
+            >
+              <span class="book-number">06</span>
+              <span class="book-title">My Digital Footprint</span>
+              <span class="book-open-hint" aria-hidden="true">Open book →</span>
+            </button>
+            <ul class="project-index project-index-compact js-sr-only" aria-label="Digital footprint links">
+              <li class="project-index-item"><div class="project-index-row"><span>GitHub</span><a href="https://github.com/janinerobi?tab=repositories" target="_blank" rel="noopener noreferrer">@Uxer-Janine ↗</a></div></li>
+              <li class="project-index-item"><div class="project-index-row"><span>Behance</span><a href="https://www.behance.net/janinemakorre" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div></li>
+              <li class="project-index-item"><div class="project-index-row"><span>Dribbble</span><a href="https://dribbble.com/Janine_Robi" target="_blank" rel="noopener noreferrer">Shots ↗</a></div></li>
+              <li class="project-index-item"><div class="project-index-row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/janine-makorre-30a456179/" target="_blank" rel="noopener noreferrer">Profile ↗</a></div></li>
+              <li class="project-index-item"><div class="project-index-row"><span>Medium</span><a href="https://medium.com/@janinemakorre" target="_blank" rel="noopener noreferrer">@janinemakorre ↗</a></div></li>
+              <li class="project-index-item"><div class="project-index-row"><span>Email</span><a href="mailto:janinemakorre@gmail.com">janinemakorre@gmail.com</a></div></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -95,7 +135,7 @@
     <div class="book-dialog" role="dialog" aria-modal="true" aria-labelledby="book-dialog-title">
       <div class="book-topbar">
         <div class="book-topbar-left">
-          <h2 class="book-dialog-title" id="book-dialog-title">Book Title</h2>
+          <h2 class="book-dialog-title" id="book-dialog-title">Janine Makorre Library</h2>
         </div>
         <div class="book-topbar-actions">
           <button type="button" class="toc-toggle-btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="book-toc-drawer">
@@ -117,7 +157,7 @@
       <div class="book-controls">
         <button type="button" class="page-nav-btn" id="prev-page-btn">← Previous</button>
         <div class="page-progress">
-          <span class="page-counter" id="page-counter">Page 1 of 1</span>
+          <span class="page-counter" id="page-counter"></span>
           <div class="page-dots" id="page-dots" aria-label="Page navigation"></div>
         </div>
         <button type="button" class="page-nav-btn" id="next-page-btn">Next →</button>
@@ -132,7 +172,7 @@
       <p class="footer-brand"><strong>Janine Makorre</strong> · Nairobi, Kenya</p>
       <ul class="footer-links" aria-label="Direct professional and contact links">
         <li><a href="mailto:janinemakorre@gmail.com">Email</a></li>
-        <li><a href="https://github.com/Uxer-Janine?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/janinerobi?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.behance.net/janinemakorre" target="_blank" rel="noopener noreferrer">Behance</a></li>
         <li><a href="https://dribbble.com/Janine_Robi" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
         <li><a href="https://www.linkedin.com/in/janine-makorre-30a456179/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -141,6 +181,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./js/books.js?v=paper-turn-5"></script>
+  <script type="module" src="./js/books.js?v=ai-eng-6"></script>
 </body>
 </html>

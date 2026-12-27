@@ -3,7 +3,7 @@
 Every visual asset in `media/` is authentic and traceable to Janine Makorre's verified work:
 
 - `media/images/solo.jpg`: Original studio portrait preserved from legacy portfolio (`archive/legacy-portfolio`).
-- `media/work/civic-guide-architecture.svg`: Truthful pipeline diagram reflecting actual built artifacts (Phase 1 Knowledge Base `0.2.0-provisional`, Phase 2 60-question benchmark `v0.1.1`) vs. planned Phase 3+ work in the private `civic-guide` repository.
+- `media/work/civic-guide-architecture.svg`: Truthful engineering pipeline diagram reflecting verified completed artifacts (Phase 1 Knowledge Base `0.2.0-provisional` with 214 claims across 32 official `.go.ke` sources, Phase 2 frozen 60-question benchmark `0.2.0-frozen`, Phase 3 180-response standalone baseline evaluation) clearly separated from planned Phase 4 (RAG/MCP) and Phase 5 (Kiswahili & voice) work in the private `civic-guide` repository.
 - `media/work/ramalama-benchmark.png` & `media/work/ramalama-runtime-models.png`: Authentic terminal screenshots independently captured from Janine Makorre's December 2026 Ubuntu 24.04.5 LTS VMware reproduction (`https://github.com/Uxer-Janine/ramalama-project-2026`, MIT licensed), screened for sensitive data before inclusion.
 - `media/work/gaia-huggingface-project.jpg` & `gaia-evaluation-findings.jpg`: Copied unmodified from `https://github.com/Uxer-Janine/huggingface-gaia-agent/tree/main/docs/screenshots`.
 - `media/work/renewable-energy-sarimax.png`: Downloaded unmodified from `https://github.com/Uxer-Janine/Renewable-Energy-Forecasting` (`sarimax_viz.png`).

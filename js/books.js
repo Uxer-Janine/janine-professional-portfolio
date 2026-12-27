@@ -7,7 +7,7 @@ import { EditionTurnNavigator } from './edition-turn.js';
    Work <-> About page-turn transitions, clickable TOC, deep links & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json?v=paper-turn-5';
+const DATA_URL = './data/library.json?v=ai-eng-6';
 const BOOK_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const BOOK_CLOSE_EASE = 'cubic-bezier(0.28, 0.08, 0.22, 1)';
 const BOOK_OPEN_DURATION = 440;
@@ -900,26 +900,47 @@ function mountBooksForCurrentPage(data, reader) {
   const availableBooks = [];
 
   if (workShelf) {
-    workShelf.innerHTML = '';
-    data.workBooks.forEach((book) => {
-      availableBooks.push(book);
-      workShelf.appendChild(createBookCoverButton(book));
-    });
+    data.workBooks.forEach((book) => availableBooks.push(book));
+    // Fallback if a page ever lacks pre-rendered semantic covers
+    if (!workShelf.querySelector('.book-cover')) {
+      workShelf.innerHTML = '';
+      data.workBooks.forEach((book) => workShelf.appendChild(createBookCoverButton(book)));
+    }
   }
 
   if (aboutShelf) {
-    aboutShelf.innerHTML = '';
-    [data.lifeBook, data.footprintBook].filter(Boolean).forEach((book) => {
-      availableBooks.push(book);
-      aboutShelf.appendChild(createBookCoverButton(book));
-    });
+    [data.lifeBook, data.footprintBook].filter(Boolean).forEach((book) => availableBooks.push(book));
+    if (!aboutShelf.querySelector('.book-cover')) {
+      aboutShelf.innerHTML = '';
+      [data.lifeBook, data.footprintBook].filter(Boolean).forEach((book) => {
+        aboutShelf.appendChild(createBookCoverButton(book));
+      });
+    }
   }
 
   reader.setBooks(availableBooks);
 
-  document.querySelectorAll('.book-cover').forEach((btn) => {
+  // Hydrate pre-rendered semantic book covers in place (preserves raw HTML & prevents layout shift)
+  document.querySelectorAll('.book-cover[data-book-id]').forEach((btn) => {
+    if (btn.dataset.readerBound === 'true') return;
+    btn.dataset.readerBound = 'true';
     btn.addEventListener('click', () => {
       reader.open(btn.dataset.bookId, 0, btn, true);
+    });
+  });
+
+  // Hydrate direct project titles in the editorial indexes to jump straight to that spread
+  document.querySelectorAll('.project-open-trigger[data-book-id]').forEach((btn) => {
+    if (btn.dataset.readerBound === 'true') return;
+    btn.dataset.readerBound = 'true';
+    btn.addEventListener('click', () => {
+      const bookId = btn.dataset.bookId;
+      const pageId = btn.dataset.pageId;
+      const book = reader.books.get(bookId);
+      if (!book) return;
+      const idx = pageId ? Math.max(0, book.pages.findIndex((p) => p.id === pageId)) : 0;
+      const coverEl = document.querySelector(`.book-cover[data-book-id="${bookId}"]`);
+      reader.open(bookId, idx, coverEl || btn, true);
     });
   });
 }
@@ -947,10 +968,8 @@ async function initLibrary() {
     reader.openFromHash();
   } catch (err) {
     console.error(err);
-    const target = workShelf || aboutShelf;
-    if (target) {
-      target.innerHTML = '<p class="shelf-cue">Unable to load books. Open this site via a local web server or GitHub Pages.</p>';
-    }
+    // Progressive fallback: preserve the semantic HTML catalog instead of wiping it!
+    document.documentElement.classList.remove('js');
   }
 }
 
