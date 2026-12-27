@@ -1,10 +1,9 @@
 {
   "site": {
     "name": "Janine Makorre",
-    "identity": "Human-Centered AI Engineer",
     "philosophy": [
-      "Engineering intelligent systems.",
-      "Grounded in data and human impact."
+      "Designing with people.",
+      "Building with data."
     ],
     "affiliation": "Directorate of eCitizen Services",
     "email": "janinemakorre@gmail.com"
@@ -719,7 +718,7 @@
         "id": "github",
         "type": "platform",
         "title": "GitHub",
-        "handle": "@Uxer-Janine",
+        "handle": "@janinerobi",
         "description": "Code, open-source contributions, data science notebooks, and digital-rights prototypes.",
         "icon": "./media/icons/github.svg",
         "cta": "Explore GitHub",

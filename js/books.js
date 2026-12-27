@@ -7,7 +7,7 @@ import { EditionTurnNavigator } from './edition-turn.js';
    Work <-> About page-turn transitions, clickable TOC, deep links & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json?v=ai-eng-6';
+const DATA_URL = './data/library.json?v=editorial-index-7';
 const BOOK_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const BOOK_CLOSE_EASE = 'cubic-bezier(0.28, 0.08, 0.22, 1)';
 const BOOK_OPEN_DURATION = 440;
