@@ -113,8 +113,8 @@
               "text": "Python 3.11 agent loop backed by a local SHA-256-verified Qwen model served via llama.cpp with web, file, and local audio tools."
             },
             {
-              "label": "Verified evaluation",
-              "text": "41 local tests and 3/3 synthetic tool-use checks passed; across 20 GAIA tasks, 7 returned answers, 10 abstained, and 3 produced invalid outputs (no official GAIA score claimed)."
+              "label": "Historical initial checks",
+              "text": "Initial snapshot: 41 local tests and 3/3 synthetic tool-use checks passed; the initial 20-task GAIA run returned 7 answers, 10 abstentions and 3 invalid outputs. Later reruns are documented in the repository; no official GAIA score is claimed."
             },
             {
               "label": "Honest boundaries",
@@ -133,8 +133,8 @@
             "src": "./media/work/gaia-huggingface-project.jpg",
             "alt": "Public Hugging Face Space overview page for Janine Makorre's local-first GAIA Research Agent",
             "secondarySrc": "./media/work/gaia-evaluation-findings.jpg",
-            "secondaryAlt": "Verified progress summary from the Hugging Face Space showing 41 local tests passed, 3/3 synthetic tool-use checks, and 20 GAIA task outcomes (7 answers, 10 abstentions, 3 invalid)",
-            "caption": "Hugging Face Space overview and verified local test & 20-task evaluation record.",
+            "secondaryAlt": "Historical progress summary from the Hugging Face Space showing 41 local tests passed, 3/3 synthetic tool-use checks, and initial 20-task outcomes (7 answers, 10 abstentions, 3 invalid)",
+            "caption": "Hugging Face Space overview and historical initial test/evaluation record; later reruns are documented in the repository.",
             "fit": "contain"
           },
           "links": [

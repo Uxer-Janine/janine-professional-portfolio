@@ -7,13 +7,14 @@ import { EditionTurnNavigator } from './edition-turn.js';
    Work <-> About page-turn transitions, clickable TOC, deep links & swipe
    ========================================================================== */
 
-const DATA_URL = './data/library.json?v=featured-ai-8';
+const DATA_URL = './data/library.json?v=portfolio-closure-11';
 const BOOK_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const BOOK_CLOSE_EASE = 'cubic-bezier(0.28, 0.08, 0.22, 1)';
 const BOOK_OPEN_DURATION = 440;
 const BOOK_CLOSE_DURATION = 400;
 
 let cachedLibraryData = null;
+const readerBoundControls = new WeakSet();
 
 function escapeHtml(str = '') {
   return String(str)
@@ -242,6 +243,7 @@ class LibraryReader {
     this.activeBook = null;
     this.pageIndex = 0;
     this.triggerEl = null;
+    this.focusReturnEl = null;
     this.savedScrollY = 0;
     this.touchStartX = null;
     this.touchStartY = null;
@@ -631,6 +633,7 @@ class LibraryReader {
     this.activeBook = book;
     this.pageIndex = Math.max(0, Math.min(pageIndex, book.pages.length - 1));
     this.triggerEl = triggerEl || document.querySelector(`[data-book-id="${bookId}"]`);
+    this.focusReturnEl = this.triggerEl;
 
     this.titleEl.textContent = `${book.number} · ${book.title}`;
     this.dialog.dataset.bookTheme = book.theme;
@@ -702,6 +705,7 @@ class LibraryReader {
     const token = this.transitionToken;
     const closingBook = this.activeBook;
     const returnTrigger = this.triggerEl;
+    const returnFocus = this.focusReturnEl || returnTrigger;
     const scrollYToRestore = this.savedScrollY;
 
     this.closeLightbox(false);
@@ -729,8 +733,8 @@ class LibraryReader {
       if (Math.abs(window.scrollY - scrollYToRestore) > 2) {
         window.scrollTo({ top: scrollYToRestore, behavior: 'instant' });
       }
-      if (!immediate && returnTrigger && returnTrigger.isConnected) {
-        returnTrigger.focus({ preventScroll: true });
+      if (!immediate && returnFocus && returnFocus.isConnected) {
+        returnFocus.focus({ preventScroll: true });
       }
     };
 
@@ -922,8 +926,8 @@ function mountBooksForCurrentPage(data, reader) {
 
   // Hydrate pre-rendered semantic book covers in place (preserves raw HTML & prevents layout shift)
   document.querySelectorAll('.book-cover[data-book-id]').forEach((btn) => {
-    if (btn.dataset.readerBound === 'true') return;
-    btn.dataset.readerBound = 'true';
+    if (readerBoundControls.has(btn)) return;
+    readerBoundControls.add(btn);
     btn.addEventListener('click', () => {
       reader.open(btn.dataset.bookId, 0, btn, true);
     });
@@ -931,8 +935,8 @@ function mountBooksForCurrentPage(data, reader) {
 
   // Hydrate direct project titles in the editorial indexes to jump straight to that spread
   document.querySelectorAll('.project-open-trigger[data-book-id]').forEach((btn) => {
-    if (btn.dataset.readerBound === 'true') return;
-    btn.dataset.readerBound = 'true';
+    if (readerBoundControls.has(btn)) return;
+    readerBoundControls.add(btn);
     btn.addEventListener('click', () => {
       const bookId = btn.dataset.bookId;
       const pageId = btn.dataset.pageId;
@@ -941,6 +945,7 @@ function mountBooksForCurrentPage(data, reader) {
       const idx = pageId ? Math.max(0, book.pages.findIndex((p) => p.id === pageId)) : 0;
       const coverEl = document.querySelector(`.book-cover[data-book-id="${bookId}"]`);
       reader.open(bookId, idx, coverEl || btn, true);
+      reader.focusReturnEl = btn;
     });
   });
 }
