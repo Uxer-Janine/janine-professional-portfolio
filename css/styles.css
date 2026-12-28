@@ -146,7 +146,7 @@ button {
    Minimal Header (Work | About — ready to grow cleanly)
    ========================================================================== */
 .site-header {
-  padding: 22px 0 12px;
+  padding: 18px 0 8px;
 }
 
 .nav-bar {
@@ -228,11 +228,11 @@ main {
 }
 
 .work-intro-compact {
-  padding: clamp(8px, 1.5vh, 16px) 0 clamp(14px, 2vh, 22px);
+  padding: clamp(6px, 1.2vh, 12px) 0 clamp(38px, 4.6vh, 46px);
 }
 
 .work-intro-compact .work-headline {
-  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.8rem);
   margin-bottom: 8px;
 }
 
@@ -277,7 +277,23 @@ main {
 }
 
 .library-section-compact {
-  padding: 4px 0 clamp(36px, 5vh, 56px);
+  padding: 0 0 clamp(32px, 4.4vh, 48px);
+}
+
+.selected-work-divider {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: clamp(18px, 2.2vh, 24px);
+  margin-bottom: clamp(16px, 2vh, 22px);
+}
+
+.selected-work-heading {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  line-height: 1.2;
 }
 
 .noscript-note {
@@ -288,15 +304,15 @@ main {
 .work-library {
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 2.8vh, 28px);
+  gap: clamp(18px, 2.4vh, 24px);
 }
 
 .featured-ai-band {
   display: grid;
-  grid-template-columns: minmax(198px, 224px) minmax(0, 1fr);
-  gap: clamp(26px, 3.8vw, 52px);
+  grid-template-columns: minmax(194px, 218px) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 48px);
   align-items: center;
-  padding-bottom: clamp(20px, 2.8vh, 28px);
+  padding-bottom: clamp(18px, 2.4vh, 24px);
   border-bottom: 1px solid var(--border-hairline);
 }
 
