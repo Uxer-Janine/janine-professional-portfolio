@@ -402,6 +402,15 @@ main {
   font-style: italic;
 }
 
+.featured-ai-tags {
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  opacity: 0.86;
+}
+
 /* Remaining Three Books Row (Preserved Aesthetics + Discreet Native <details>) */
 .secondary-books-row {
   display: grid;
@@ -503,6 +512,14 @@ main {
   font-size: 0.78rem;
   line-height: 1.46;
   color: var(--ink-muted);
+}
+
+.book-contents-list p.book-contents-tags {
+  margin-top: 4px;
+  font-size: 0.71rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
 }
 
 .inline-sublink {
